@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+/* Modular storefront styles (imports must stay above other rules). */
+@import './storefront/base.css';
+@import './storefront/animations.css';
+@import './storefront/header.css';
+@import './storefront/drawers.css';
+@import './storefront/product-card.css';
+@import './storefront/product-page.css';
+@import './storefront/checkout.css';
+@import './storefront/auth.css';
+@import './storefront/forms.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+/* Admin has its own bundle (resources/css/admin/admin.css) — keep its classes out of the storefront CSS. */
+@source not '../views/admin';
+@source not '../views/layouts/admin.blade.php';
+@source not '../views/partials/admin';
+@source not '../views/components/admin';
+@source not '../js/admin';
+
+/* Khan Collection design tokens (Tailwind v4 — no tailwind.config.js). */
+@theme {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-black: #141414;
+    --color-brand-charcoal: #262626;
+    --color-brand-muted: #6e6a64;
+    --color-brand-beige: #f6f3ee;
+    --color-brand-sand: #eae4da;
+    --color-brand-gold: #9e7e53;
+    --color-brand-crimson: #8b2635;
+
+    /* Validation errors only (see storefront/forms.css). */
+    --color-error: #b91c1c;
+    --color-error-line: #dc2626;
+    --color-error-edge: #fecaca;
+    --color-error-wash: #fef2f2;
+}

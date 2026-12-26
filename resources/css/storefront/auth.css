@@ -1,0 +1,11 @@
+/* Account page visual panel: the Create Account photo fades in while that tab is selected (no JS involved);
+   Sign In and Forgot both show the Sign In photo. */
+.auth-visual { opacity: 0; transition: opacity 0.5s ease; }
+.auth-visual[data-auth-visual='login'] { opacity: 1; }
+
+[data-auth]:has([data-auth-tab='register'][aria-selected='true']) .auth-visual[data-auth-visual='login'] { opacity: 0; }
+[data-auth]:has([data-auth-tab='register'][aria-selected='true']) .auth-visual[data-auth-visual='register'] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-visual { transition: none; }
+}

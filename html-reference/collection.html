@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections | KHAN COLLECTION</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#141414',
+              charcoal: '#262626',
+              muted: '#6E6A64',
+              beige: '#F6F3EE',
+              sand: '#EAE4DA',
+              gold: '#9E7E53',
+              crimson: '#8B2635'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F6F3EE; }
+    ::-webkit-scrollbar-thumb { background: #C8C1B6; }
+    ::-webkit-scrollbar-thumb:hover { background: #141414; }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth Staggered Card Reveal */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product Image Dual-Layer Crossfade + Subtle Luxury Zoom */
+    .product-img-primary,
+    .product-img-secondary {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-img-primary {
+      transform: scale(1.04);
+    }
+    .product-card:hover .product-img-secondary {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    /* Quick-Add Slide-Up Bar */
+    .quick-add-bar {
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease;
+    }
+    .product-card:hover .quick-add-bar {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Wishlist Heart Pop */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth Scroll Reveal for Bottom Footer Giant Brand Title */
+    .footer-brand-reveal {
+      opacity: 0;
+      transform: translateY(55px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .footer-brand-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-black font-sans antialiased selection:bg-brand-black selection:text-white">
+
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR (COD ONLY) ==================== -->
+  <div class="bg-brand-black text-white text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase py-2.5 px-3 text-center relative z-50">
+    <p class="truncate">Cash On Delivery Nationwide &bull; Free Shipping Above PKR 5,000</p>
+  </div>
+
+  <!-- ==================== 2. STICKY LUXURY HEADER + MAIN TABS ==================== -->
+  <header class="sticky top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md text-brand-black border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-8">
+      <div class="h-14 sm:h-20 flex items-center justify-between gap-1 sm:gap-2">
+
+        <!-- Left: Hamburger Drawer Trigger + Home Link -->
+        <div class="flex items-center gap-3 sm:gap-6 flex-1 min-w-0">
+          <button onclick="openSideDrawer()" aria-label="Open Menu" class="p-1.5 -ml-1.5 hover:opacity-70 transition shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+
+          <a href="index.html" class="hidden md:inline-block text-[11px] tracking-[0.22em] uppercase text-brand-muted hover:text-brand-black transition">
+            Home
+          </a>
+        </div>
+
+        <!-- Center: Brand Wordmark -->
+        <div class="text-center shrink-0 px-1">
+          <a href="index.html" class="inline-block">
+            <span class="font-serif text-[15px] sm:text-2xl md:text-3xl font-semibold tracking-[0.14em] sm:tracking-[0.24em] uppercase block leading-none whitespace-nowrap">
+              KHAN COLLECTION
+            </span>
+            <span class="text-[7px] sm:text-[9px] tracking-[0.32em] sm:tracking-[0.4em] uppercase text-brand-muted block mt-1">
+              Couture &bull; Pret
+            </span>
+          </a>
+        </div>
+
+        <!-- Right: Account, Wishlist & Shopping Bag Counters -->
+        <div class="flex items-center justify-end gap-2.5 sm:gap-5 flex-1 min-w-0">
+          <a href="account.html" aria-label="Account" class="hidden sm:block hover:opacity-70 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </a>
+
+          <button type="button" onclick="toggleWishlistFilter()" id="header-wishlist-btn" aria-label="Saved Wishlist" class="flex items-center gap-0.5 sm:gap-1 hover:opacity-70 transition" title="Show Saved Wishlist">
+            <svg class="w-[18px] h-[18px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span id="header-wishlist-count" class="text-[10px] sm:text-[11px] font-medium tracking-wider">(0)</span>
+          </button>
+
+          <button type="button" onclick="openCartDrawer()" aria-label="Shopping Bag" class="flex items-center gap-0.5 sm:gap-1 hover:opacity-70 transition">
+            <svg class="w-[18px] h-[18px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span id="header-cart-count" class="text-[10px] sm:text-[11px] font-medium tracking-wider">(0)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs: All | Women | Men | Winter | Summer -->
+    <nav aria-label="Primary Categories" class="border-t border-gray-100 bg-white">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-10 flex items-center justify-center gap-5 sm:gap-10 overflow-x-auto no-scrollbar">
+        <button type="button" data-main-tab="all" onclick="selectCategory('all')" class="main-tab shrink-0 h-full inline-flex items-center text-[10px] sm:text-[11px] tracking-[0.22em] uppercase border-b-2 border-transparent text-brand-muted hover:text-brand-black transition">All</button>
+        <button type="button" data-main-tab="women" onclick="selectCategory('women')" class="main-tab shrink-0 h-full inline-flex items-center text-[10px] sm:text-[11px] tracking-[0.22em] uppercase border-b-2 border-transparent text-brand-muted hover:text-brand-black transition">Women</button>
+        <button type="button" data-main-tab="men" onclick="selectCategory('men')" class="main-tab shrink-0 h-full inline-flex items-center text-[10px] sm:text-[11px] tracking-[0.22em] uppercase border-b-2 border-transparent text-brand-muted hover:text-brand-black transition">Men</button>
+        <button type="button" data-main-tab="winter" onclick="selectCategory('winter')" class="main-tab shrink-0 h-full inline-flex items-center text-[10px] sm:text-[11px] tracking-[0.22em] uppercase border-b-2 border-transparent text-brand-muted hover:text-brand-black transition">Winter</button>
+        <button type="button" data-main-tab="summer" onclick="selectCategory('summer')" class="main-tab shrink-0 h-full inline-flex items-center text-[10px] sm:text-[11px] tracking-[0.22em] uppercase border-b-2 border-transparent text-brand-muted hover:text-brand-black transition">Summer</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== LEFT SLIDE-OUT MENU DRAWER ==================== -->
+  <div id="side-drawer" class="fixed inset-0 z-50 pointer-events-none">
+    <div id="side-backdrop" onclick="closeSideDrawer()" class="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="side-panel" class="relative w-[320px] sm:w-[390px] max-w-[86vw] bg-white h-full flex flex-col justify-between shadow-2xl overflow-y-auto -translate-x-full transition-transform duration-300 ease-out">
+      <div>
+        <div class="pt-6 px-7 sm:px-8 pb-3 flex items-center justify-between border-b border-gray-100">
+          <span class="text-[10px] tracking-[0.28em] uppercase text-brand-muted">Menu</span>
+          <button onclick="closeSideDrawer()" aria-label="Close Menu" class="p-1 -mr-1 text-brand-black hover:opacity-60 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="px-7 sm:px-8 mt-5 space-y-6">
+          <!-- Women -->
+          <div>
+            <button type="button" onclick="selectCategory('women'); closeSideDrawer();" class="w-full text-left text-[11px] tracking-[0.26em] uppercase font-semibold text-brand-black pb-2 border-b border-gray-200 hover:text-brand-gold transition">
+              Women
+            </button>
+            <ul class="mt-2 space-y-1 text-[12px] tracking-[0.18em] uppercase text-brand-muted font-normal">
+              <li><button onclick="selectCategory('women-khaddar'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Khaddar 3-Piece</button></li>
+              <li><button onclick="selectCategory('viscose'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Viscose</button></li>
+              <li><button onclick="selectCategory('karandi'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Karandi</button></li>
+              <li><button onclick="selectCategory('velvet'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Velvet</button></li>
+              <li><button onclick="selectCategory('lawn'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Lawn (Summer)</button></li>
+            </ul>
+          </div>
+
+          <!-- Men -->
+          <div>
+            <button type="button" onclick="selectCategory('men'); closeSideDrawer();" class="w-full text-left text-[11px] tracking-[0.26em] uppercase font-semibold text-brand-black pb-2 border-b border-gray-200 hover:text-brand-gold transition">
+              Men
+            </button>
+            <ul class="mt-2 space-y-1 text-[12px] tracking-[0.18em] uppercase text-brand-muted font-normal">
+              <li><button onclick="selectCategory('wash-and-wear'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Wash &amp; Wear</button></li>
+              <li><button onclick="selectCategory('men-khaddar'); closeSideDrawer();" class="w-full text-left py-2 hover:text-brand-black hover:pl-1.5 transition-all">Men Khaddar</button></li>
+            </ul>
+          </div>
+
+          <!-- Seasons & Styles -->
+          <div>
+            <p class="text-[11px] tracking-[0.26em] uppercase font-semibold text-brand-black pb-2 border-b border-gray-200">
+              Seasons &amp; Styles
+            </p>
+            <ul class="mt-2 divide-y divide-gray-100 text-[12px] tracking-[0.2em] uppercase text-brand-black font-normal">
+              <li><button onclick="selectCategory('winter'); closeSideDrawer();" class="w-full text-left py-3 hover:pl-1.5 transition-all">Winter Collection</button></li>
+              <li><button onclick="selectCategory('summer'); closeSideDrawer();" class="w-full text-left py-3 hover:pl-1.5 transition-all">Summer Collection</button></li>
+              <li><button onclick="selectCategory('spring'); closeSideDrawer();" class="w-full text-left py-3 hover:pl-1.5 transition-all">Spring</button></li>
+              <li><button onclick="selectCategory('formals'); closeSideDrawer();" class="w-full text-left py-3 hover:pl-1.5 transition-all">Formals</button></li>
+              <li><button onclick="selectCategory('stitched'); closeSideDrawer();" class="w-full text-left py-3 hover:pl-1.5 transition-all">Stitched</button></li>
+              <li><button onclick="selectCategory('unstitched'); closeSideDrawer();" class="w-full text-left py-3 hover:pl-1.5 transition-all">Unstitched</button></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="mt-8 bg-white">
+        <div class="border-t border-gray-200 px-7 sm:px-8 py-4 flex items-center justify-between text-brand-black">
+          <a href="#" aria-label="Facebook" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+          <a href="#" aria-label="YouTube" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="#" aria-label="TikTok" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg></a>
+          <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg></a>
+        </div>
+
+        <div class="border-t border-gray-200 px-7 sm:px-8 py-4">
+          <a href="account.html" class="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase text-brand-black font-normal hover:opacity-70 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+            <span>Account</span>
+          </a>
+        </div>
+
+        <div class="border-t border-gray-200 px-7 sm:px-8 py-4">
+          <button type="button" onclick="alert('Shipping Region: Pakistan (PKR - Cash On Delivery)')" class="flex items-center gap-2.5 text-[11px] tracking-[0.24em] uppercase text-brand-black font-normal hover:opacity-70 transition">
+            <span>Pakistan</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 3. MINIMALIST COLLECTION HEADER & CATEGORY PILLS ==================== -->
+  <section class="bg-brand-beige/35 border-b border-gray-200 pt-8 pb-6 sm:pt-12 sm:pb-8 px-4 sm:px-8">
+    <div class="max-w-[1440px] mx-auto text-center">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="text-[10px] tracking-[0.26em] uppercase text-brand-muted mb-2">
+        <a href="index.html" class="hover:text-brand-black transition">Home</a>
+        <span class="mx-2">/</span>
+        <span id="breadcrumb-cat" class="text-brand-black">All Collections</span>
+      </nav>
+
+      <!-- Active Collection Heading -->
+      <h1 id="collection-title" class="font-serif text-3xl sm:text-5xl tracking-[0.1em] uppercase font-normal text-brand-black">
+        All Collections
+      </h1>
+      <p id="collection-subtitle" class="text-xs sm:text-sm text-brand-muted font-light max-w-xl mx-auto mt-2">
+        Women's Khaddar 3-Piece &amp; Men's Wash &amp; Wear ensembles with Cash On Delivery nationwide.
+      </p>
+
+      <!-- Horizontal Scrollable Sub-Category Switcher -->
+      <div id="category-pills" class="mt-6 sm:mt-8 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Injected dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. FILTER, GRID DENSITY & SORT BAR ==================== -->
+  <div class="sticky top-24 sm:top-[120px] z-30 bg-white/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-12 sm:h-14 flex items-center justify-between gap-2 text-[11px] tracking-[0.2em] uppercase">
+
+      <!-- Left: Filter Drawer Trigger & Item Count -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <button onclick="openFilterDrawer()" class="flex items-center gap-2 py-1.5 hover:opacity-65 transition font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+          </svg>
+          <span>Filter</span>
+          <span id="active-filter-badge" class="hidden bg-brand-black text-white text-[9px] px-1.5 py-0.5 leading-none">0</span>
+        </button>
+
+        <span class="hidden sm:inline text-gray-300">|</span>
+        <span id="product-count" class="hidden sm:inline text-brand-muted text-[10px] tracking-[0.22em]">0 Products</span>
+      </div>
+
+      <!-- Center: Desktop Grid Column Switcher -->
+      <div class="hidden md:flex items-center gap-3 text-brand-muted">
+        <span class="text-[9px] tracking-[0.25em] mr-1">View</span>
+        <button onclick="setGridCols(2)" id="grid-btn-2" aria-label="2 Columns" class="p-1 hover:text-brand-black transition" title="2 Columns">
+          <span class="inline-flex gap-0.5"><i class="w-1.5 h-3.5 bg-current block"></i><i class="w-1.5 h-3.5 bg-current block"></i></span>
+        </button>
+        <button onclick="setGridCols(3)" id="grid-btn-3" aria-label="3 Columns" class="p-1 hover:text-brand-black transition" title="3 Columns">
+          <span class="inline-flex gap-0.5"><i class="w-1.5 h-3.5 bg-current block"></i><i class="w-1.5 h-3.5 bg-current block"></i><i class="w-1.5 h-3.5 bg-current block"></i></span>
+        </button>
+        <button onclick="setGridCols(4)" id="grid-btn-4" aria-label="4 Columns" class="p-1 text-brand-black transition" title="4 Columns">
+          <span class="inline-flex gap-0.5"><i class="w-1.5 h-3.5 bg-current block"></i><i class="w-1.5 h-3.5 bg-current block"></i><i class="w-1.5 h-3.5 bg-current block"></i><i class="w-1.5 h-3.5 bg-current block"></i></span>
+        </button>
+      </div>
+
+      <!-- Right: Sort Dropdown -->
+      <div class="flex items-center gap-2">
+        <label for="sort-select" class="hidden sm:inline text-[10px] text-brand-muted tracking-[0.22em]">Sort:</label>
+        <select id="sort-select" onchange="applyFiltersAndRender()" class="bg-transparent text-[10px] sm:text-[11px] tracking-[0.18em] uppercase font-medium text-brand-black focus:outline-none cursor-pointer pr-1">
+          <option value="featured">Featured</option>
+          <option value="newest">New Arrivals</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. PRODUCT COLLECTION GRID ==================== -->
+  <main class="max-w-[1440px] mx-auto px-3.5 sm:px-8 py-8 sm:py-14 min-h-[60vh]">
+    <!-- Active Filter Chips Bar -->
+    <div id="active-chips" class="hidden flex-wrap items-center gap-2 mb-6"></div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-9 sm:gap-x-6 sm:gap-y-12 transition-all duration-300">
+      <!-- Cards injected smoothly via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-24 text-center space-y-4">
+      <div class="mx-auto w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-brand-muted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+      </div>
+      <h2 id="empty-title" class="font-serif text-2xl sm:text-4xl tracking-[0.06em] font-normal text-brand-black">
+        No products to show
+      </h2>
+      <p id="empty-desc" class="text-xs sm:text-sm text-brand-muted font-light max-w-md mx-auto">
+        New arrivals for this collection will be updated soon. Explore our available Women's Khaddar 3-Piece and Men's Wash &amp; Wear suits.
+      </p>
+      <div class="pt-3 flex items-center justify-center gap-3 flex-wrap">
+        <button type="button" onclick="resetDrawerFilters()" id="empty-reset-btn" class="hidden border border-brand-black text-brand-black px-6 py-3 text-[10px] tracking-[0.22em] uppercase hover:bg-gray-100 transition">
+          Reset Filters
+        </button>
+        <button type="button" onclick="viewAllAvailable()" class="bg-brand-black text-white px-7 py-3 text-[10px] tracking-[0.24em] uppercase hover:bg-brand-charcoal transition">
+          View All Products
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 6. SLIDE-OUT FILTER DRAWER ==================== -->
+  <div id="filter-drawer" class="fixed inset-0 z-50 pointer-events-none">
+    <div id="filter-backdrop" onclick="closeFilterDrawer()" class="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="filter-panel" class="relative w-[320px] sm:w-[380px] max-w-[88vw] bg-white h-full flex flex-col justify-between shadow-2xl overflow-y-auto -translate-x-full transition-transform duration-300 ease-out">
+      <div class="p-6 sm:p-8 space-y-7">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+          <h2 class="text-xs tracking-[0.26em] uppercase font-semibold">Filter Products</h2>
+          <button onclick="closeFilterDrawer()" aria-label="Close Filters" class="p-1 text-brand-black hover:opacity-60 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filter Group 1: Gender (Women / Men) -->
+        <div>
+          <h3 class="text-[10px] tracking-[0.24em] uppercase text-brand-muted font-semibold mb-3">Department</h3>
+          <div class="space-y-2.5 text-xs">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-gender" value="all" checked onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>All (Women &amp; Men)</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-gender" value="Women" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Women</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-gender" value="Men" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Men</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Group 2: Season -->
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-[10px] tracking-[0.24em] uppercase text-brand-muted font-semibold mb-3">Season</h3>
+          <div class="space-y-2.5 text-xs">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-season" value="all" checked onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>All Seasons</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-season" value="Winter" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Winter</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-season" value="Summer" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Summer</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Group 3: Stitch Type -->
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-[10px] tracking-[0.24em] uppercase text-brand-muted font-semibold mb-3">Stitch Preference</h3>
+          <div class="space-y-2.5 text-xs">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-stitch" value="all" checked onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>All</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-stitch" value="Stitched" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Ready To Wear (Stitched)</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-stitch" value="Unstitched" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Unstitched</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Group 4: Fabric -->
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-[10px] tracking-[0.24em] uppercase text-brand-muted font-semibold mb-3">Fabric</h3>
+          <div class="flex flex-wrap gap-2" id="fabric-filter-pills">
+            <button type="button" onclick="toggleFabricFilter('all')" data-fabric="all" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-brand-black bg-brand-black text-white transition">All</button>
+            <button type="button" onclick="toggleFabricFilter('Khaddar')" data-fabric="Khaddar" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-gray-300 text-brand-black hover:border-brand-black transition">Khaddar</button>
+            <button type="button" onclick="toggleFabricFilter('Wash & Wear')" data-fabric="Wash & Wear" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-gray-300 text-brand-black hover:border-brand-black transition">Wash &amp; Wear</button>
+            <button type="button" onclick="toggleFabricFilter('Viscose')" data-fabric="Viscose" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-gray-300 text-brand-black hover:border-brand-black transition">Viscose</button>
+            <button type="button" onclick="toggleFabricFilter('Lawn')" data-fabric="Lawn" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-gray-300 text-brand-black hover:border-brand-black transition">Lawn</button>
+            <button type="button" onclick="toggleFabricFilter('Karandi')" data-fabric="Karandi" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-gray-300 text-brand-black hover:border-brand-black transition">Karandi</button>
+            <button type="button" onclick="toggleFabricFilter('Velvet')" data-fabric="Velvet" class="fabric-pill px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase border border-gray-300 text-brand-black hover:border-brand-black transition">Velvet</button>
+          </div>
+        </div>
+
+        <!-- Filter Group 5: Price Range (PKR) -->
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-[10px] tracking-[0.24em] uppercase text-brand-muted font-semibold mb-3">Price Range (PKR)</h3>
+          <div class="space-y-2.5 text-xs">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-price" value="all" checked onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>All Prices</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-price" value="under-5000" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Under PKR 5,000</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-price" value="5000-10000" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>PKR 5,000 – PKR 10,000</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="filter-price" value="above-10000" onchange="applyFiltersAndRender()" class="accent-brand-black w-3.5 h-3.5" />
+              <span>Above PKR 10,000</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="p-6 border-t border-gray-200 grid grid-cols-2 gap-3 bg-brand-beige/40">
+        <button type="button" onclick="resetDrawerFilters()" class="border border-brand-black py-3 text-[10px] tracking-[0.22em] uppercase hover:bg-gray-100 transition">
+          Clear All
+        </button>
+        <button type="button" onclick="closeFilterDrawer()" class="bg-brand-black text-white py-3 text-[10px] tracking-[0.22em] uppercase hover:bg-brand-charcoal transition">
+          View Results
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 7. SLIDE-OUT COD SHOPPING BAG DRAWER ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none">
+    <div id="cart-backdrop" onclick="closeCartDrawer()" class="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-panel" class="ml-auto relative w-[340px] sm:w-[410px] max-w-[90vw] bg-white h-full flex flex-col justify-between shadow-2xl translate-x-full transition-transform duration-300 ease-out">
+      <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-xs tracking-[0.25em] uppercase font-semibold">Shopping Bag</h2>
+          <p class="text-[10px] text-brand-muted tracking-wider mt-0.5">Cash On Delivery Eligible</p>
+        </div>
+        <button onclick="closeCartDrawer()" aria-label="Close Bag" class="p-1 hover:opacity-60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-gray-100">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <div class="p-6 border-t border-gray-200 bg-brand-beige/50 space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="uppercase tracking-[0.2em] text-brand-muted">Subtotal (COD)</span>
+          <span id="cart-subtotal" class="font-semibold text-sm">PKR 0</span>
+        </div>
+        <p class="text-[10px] text-brand-muted">Shipping calculated at checkout. Free delivery above PKR 5,000.</p>
+        <a href="checkout.html" class="block w-full text-center bg-brand-black text-white py-3.5 text-[11px] tracking-[0.25em] uppercase font-medium hover:bg-brand-charcoal transition">
+          Proceed To COD Checkout
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 8. LUXURY TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-brand-black text-white px-5 py-3.5 text-[11px] tracking-[0.18em] uppercase shadow-xl translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    Added to Shopping Bag
+  </div>
+
+  <!-- ==================== 9. CLEAN MINIMALIST FOOTER ==================== -->
+  <footer class="bg-brand-beige/60 pt-12 sm:pt-14 pb-0 px-4 sm:px-8 text-brand-black overflow-hidden border-t border-gray-200">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 text-xs">
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="contact.html" class="hover:text-brand-black transition">Contact Us</a></li>
+            <li><a href="account.html" class="hover:text-brand-black transition">Track Your Order</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Shipping &amp; COD Policy</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Returns &amp; Exchange</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Information</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="index.html" class="hover:text-brand-black transition">About Khan Collection</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Custom Stitching</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><button onclick="selectCategory('women')" class="hover:text-brand-black transition">Women</button></li>
+            <li><button onclick="selectCategory('men')" class="hover:text-brand-black transition">Men</button></li>
+            <li><button onclick="selectCategory('winter')" class="hover:text-brand-black transition">Winter</button></li>
+            <li><button onclick="selectCategory('summer')" class="hover:text-brand-black transition">Summer</button></li>
+            <li><button onclick="selectCategory('khaddar')" class="hover:text-brand-black transition">Khaddar</button></li>
+            <li><button onclick="selectCategory('wash-and-wear')" class="hover:text-brand-black transition">Wash &amp; Wear</button></li>
+          </ul>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Connect</h4>
+          <p class="text-brand-muted leading-relaxed mb-4">
+            WhatsApp: +92 300 0000000<br />
+            support@khancollection.pk
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+            </a>
+            <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2a9.93 9.93 0 00-8.44 15.17L2 22l4.97-1.56A9.94 9.94 0 1012.03 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11px] text-brand-muted tracking-wider">
+        <p>&copy; 2026 KHAN COLLECTION. All Rights Reserved.</p>
+        <p class="uppercase tracking-[0.18em] sm:tracking-[0.2em] text-brand-black font-medium">Payment Method: Cash On Delivery (COD) Only</p>
+      </div>
+    </div>
+
+    <div id="footer-brand-trigger" class="w-full overflow-hidden pt-4 pb-2 select-none pointer-events-none">
+      <div id="footer-brand-text" class="footer-brand-reveal text-center">
+        <span class="block font-serif font-bold uppercase text-[8.4vw] sm:text-[8.8vw] xl:text-[128px] tracking-[0.1em] sm:tracking-[0.12em] leading-[0.92] bg-gradient-to-b from-[#141414] via-[#525252] to-[#BDBDBD] bg-clip-text text-transparent">
+          KHAN COLLECTION
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== COLLECTION PAGE JAVASCRIPT ==================== -->
+  <script>
+    // Editorial SVG placeholder generator for suits awaiting client cover photos
+    function makeEditorialPlaceholder(title, sub, bgHex, accentHex, textHex) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+          <rect width="900" height="1200" fill="${bgHex}"/>
+          <rect x="48" y="48" width="804" height="1104" fill="none" stroke="${accentHex}" stroke-width="1.5" stroke-opacity="0.45"/>
+          <line x1="360" y1="530" x2="540" y2="530" stroke="${accentHex}" stroke-width="1.5"/>
+          <text x="450" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="8" fill="${accentHex}">KHAN COLLECTION</text>
+          <text x="450" y="605" text-anchor="middle" font-family="Georgia, serif" font-size="44" letter-spacing="5" fill="${textHex}">${title}</text>
+          <text x="450" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="6" fill="${accentHex}">${sub}</text>
+          <text x="450" y="1095" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="5" fill="${accentHex}" fill-opacity="0.8">PHOTO COMING SOON</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // Active Launch Catalog: Women's Khaddar 3-Piece & Men's Wash & Wear
+    // Note: Replace img1/img2 URLs once client provides real cover/product photos or upload via Laravel Admin Panel.
+    const PRODUCTS = [
+      {
+        id: 'kc-w101',
+        title: 'Gulbahar Khaddar 3-Piece',
+        subtitle: 'Women • Unstitched 3-Pc • Winter Shawl',
+        price: 5450,
+        oldPrice: 6200,
+        badge: 'New Arrival',
+        gender: 'Women',
+        season: 'Winter',
+        stitch: 'Unstitched',
+        fabric: 'Khaddar',
+        categories: ['women', 'winter', 'khaddar', 'women-khaddar', 'unstitched'],
+        sizes: ['Unstitched'],
+        img1: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85',
+        img2: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85',
+        featuredOrder: 1
+      },
+      {
+        id: 'kc-w102',
+        title: 'Dilkash Embroidered Khaddar 3-Pc',
+        subtitle: 'Women • Stitched 3-Pc • Neckline Embroidery',
+        price: 6950,
+        oldPrice: null,
+        badge: 'Bestseller',
+        gender: 'Women',
+        season: 'Winter',
+        stitch: 'Stitched',
+        fabric: 'Khaddar',
+        categories: ['women', 'winter', 'khaddar', 'women-khaddar', 'stitched'],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        img1: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=900&q=85',
+        img2: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85',
+        featuredOrder: 2
+      },
+      {
+        id: 'kc-w103',
+        title: 'Meher Printed Khaddar 3-Piece',
+        subtitle: 'Women • Unstitched 3-Pc • Soft Wool Dupatta',
+        price: 4950,
+        oldPrice: null,
+        badge: 'COD Ready',
+        gender: 'Women',
+        season: 'Winter',
+        stitch: 'Unstitched',
+        fabric: 'Khaddar',
+        categories: ['women', 'winter', 'khaddar', 'women-khaddar', 'unstitched'],
+        sizes: ['Unstitched'],
+        img1: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85',
+        img2: 'https://images.unsplash.com/photo-1550614000-4895a10e1bfd?auto=format&fit=crop&w=900&q=85',
+        featuredOrder: 3
+      },
+      {
+        id: 'kc-w104',
+        title: 'Zoya Heritage Khaddar 3-Piece',
+        subtitle: 'Women • Stitched 3-Pc • Winter Edit',
+        price: 7450,
+        oldPrice: 8500,
+        badge: '-12%',
+        gender: 'Women',
+        season: 'Winter',
+        stitch: 'Stitched',
+        fabric: 'Khaddar',
+        categories: ['women', 'winter', 'khaddar', 'women-khaddar', 'stitched'],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        img1: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85',
+        img2: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85',
+        featuredOrder: 4
+      },
+      {
+        id: 'kc-m201',
+        title: 'Signature Wash & Wear — Charcoal',
+        subtitle: 'Men • Unstitched 4.5m • Wrinkle-Resistant',
+        price: 3850,
+        oldPrice: 4400,
+        badge: 'New Arrival',
+        gender: 'Men',
+        season: 'Summer',
+        stitch: 'Unstitched',
+        fabric: 'Wash & Wear',
+        categories: ['men', 'summer', 'wash-and-wear', 'unstitched'],
+        sizes: ['Unstitched'],
+        img1: makeEditorialPlaceholder('WASH & WEAR', 'CHARCOAL SUIT • 4.5M', '#232325', '#B9A383', '#F6F3EE'),
+        img2: makeEditorialPlaceholder('DETAIL VIEW', 'MEN UNSTITCHED FABRIC', '#2E2E31', '#C8B294', '#FFFFFF'),
+        featuredOrder: 5
+      },
+      {
+        id: 'kc-m202',
+        title: 'Royal Wash & Wear — Pearl Ivory',
+        subtitle: 'Men • Unstitched 4.5m • Smooth Fall Finish',
+        price: 3950,
+        oldPrice: null,
+        badge: 'Bestseller',
+        gender: 'Men',
+        season: 'Summer',
+        stitch: 'Unstitched',
+        fabric: 'Wash & Wear',
+        categories: ['men', 'summer', 'wash-and-wear', 'unstitched'],
+        sizes: ['Unstitched'],
+        img1: makeEditorialPlaceholder('WASH & WEAR', 'PEARL IVORY • 4.5M', '#EFEBE3', '#8C7351', '#1A1A1A'),
+        img2: makeEditorialPlaceholder('DETAIL VIEW', 'MEN UNSTITCHED FABRIC', '#E6E0D4', '#7A6344', '#141414'),
+        featuredOrder: 6
+      },
+      {
+        id: 'kc-m203',
+        title: 'Classic Wash & Wear — Deep Navy',
+        subtitle: 'Men • Unstitched 4.5m • All-Day Comfort',
+        price: 4100,
+        oldPrice: null,
+        badge: 'COD Ready',
+        gender: 'Men',
+        season: 'Summer',
+        stitch: 'Unstitched',
+        fabric: 'Wash & Wear',
+        categories: ['men', 'summer', 'wash-and-wear', 'unstitched'],
+        sizes: ['Unstitched'],
+        img1: makeEditorialPlaceholder('WASH & WEAR', 'DEEP NAVY • 4.5M', '#1B2538', '#C3AB88', '#F6F3EE'),
+        img2: makeEditorialPlaceholder('DETAIL VIEW', 'MEN UNSTITCHED FABRIC', '#233047', '#D0B998', '#FFFFFF'),
+        featuredOrder: 7
+      }
+    ];
+
+    const CATEGORY_META = {
+      all: { label: 'All', title: 'All Collections', subtitle: "Women's Khaddar 3-Piece & Men's Wash & Wear suits with Cash On Delivery nationwide." },
+      women: { label: 'Women', title: 'Women Collection', subtitle: "Ladies Khaddar 3-Piece, Viscose, Karandi, Velvet, and Seasonal Lawn." },
+      men: { label: 'Men', title: 'Men Collection', subtitle: "Gents Wash & Wear and Winter Khaddar unstitched suiting." },
+      winter: { label: 'Winter', title: 'Winter Edit', subtitle: "Warm Khaddar, Viscose, Karandi, and Velvet ensembles for the season." },
+      summer: { label: 'Summer', title: 'Summer Edit', subtitle: "Breathable Gents Wash & Wear and Ladies Summer Lawn." },
+      khaddar: { label: 'Khaddar', title: 'Khaddar', subtitle: "Three-piece Ladies Khaddar suits and seasonal weaves." },
+      'women-khaddar': { label: 'Women Khaddar', title: 'Women Khaddar 3-Piece', subtitle: "Signature stitched and unstitched ladies khaddar three-piece suits." },
+      'men-khaddar': { label: 'Men Khaddar', title: 'Men Khaddar', subtitle: "Classic gents winter khaddar unstitched suiting." },
+      'wash-and-wear': { label: 'Wash & Wear', title: 'Wash & Wear', subtitle: "Crisp, wrinkle-resistant men's wash & wear suits." },
+      viscose: { label: 'Viscose', title: 'Viscose', subtitle: "Fluid draped viscose three-piece seasonal ensembles." },
+      lawn: { label: 'Lawn', title: 'Summer Lawn', subtitle: "Lightweight printed and embroidered lawn for warm weather." },
+      karandi: { label: 'Karandi', title: 'Karandi', subtitle: "Rich slub-textured karandi crafted for winter elegance." },
+      velvet: { label: 'Velvet', title: 'Velvet Couture', subtitle: "Plush micro-velvet formal and festive ensembles." },
+      formals: { label: 'Formals', title: 'Luxury Formals', subtitle: "Statement festive and occasion wear." },
+      spring: { label: 'Spring', title: 'Spring Collection', subtitle: "Soft pastel hues and effortless seasonal silhouettes." },
+      stitched: { label: 'Stitched', title: 'Stitched Pret', subtitle: "Ready-to-wear silhouettes tailored in sizes XS to XL." },
+      unstitched: { label: 'Unstitched', title: 'Unstitched', subtitle: "Unstitched three-piece ladies suits and 4.5m men's suiting." }
+    };
+
+    // Sub-category pills order shown under collection title
+    const PILL_ORDER = [
+      'all', 'women-khaddar', 'wash-and-wear', 'viscose', 'lawn',
+      'men-khaddar', 'karandi', 'velvet', 'formals', 'spring', 'stitched', 'unstitched'
+    ];
+
+    const GRID_CLASS_MAP = {
+      2: 'lg:grid-cols-2',
+      3: 'lg:grid-cols-3',
+      4: 'lg:grid-cols-4'
+    };
+
+    // State
+    let activeCategory = 'all';
+    let selectedFabric = 'all';
+    let wishlistOnly = false;
+    let gridCols = 4;
+    let cart = JSON.parse(localStorage.getItem('kc_cart') || '[]');
+    let wishlist = JSON.parse(localStorage.getItem('kc_wishlist') || '[]');
+
+    // Initialize from URL ?cat=...
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCat = (urlParams.get('cat') || 'all').toLowerCase();
+    if (CATEGORY_META[initialCat]) {
+      activeCategory = initialCat;
+    }
+
+    // Highlight active main header tab
+    function updateMainTabs() {
+      let mainKey = activeCategory;
+      if (['women-khaddar', 'viscose', 'lawn'].includes(activeCategory)) mainKey = 'women';
+      if (['men-khaddar', 'wash-and-wear'].includes(activeCategory)) mainKey = 'men';
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        const isActive = !wishlistOnly && btn.dataset.mainTab === mainKey;
+        btn.classList.toggle('border-brand-black', isActive);
+        btn.classList.toggle('text-brand-black', isActive);
+        btn.classList.toggle('font-medium', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-brand-muted', !isActive);
+      });
+    }
+
+    // Render Category Pills
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = PILL_ORDER.map(key => {
+        const meta = CATEGORY_META[key];
+        const isActive = activeCategory === key && !wishlistOnly;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${key}')"
+            class="shrink-0 px-4 py-2 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase transition-all duration-300 border ${
+              isActive
+                ? 'bg-brand-black text-white border-brand-black font-medium'
+                : 'bg-white text-brand-black border-gray-200 hover:border-brand-black'
+            }"
+          >
+            ${meta.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Select Category
+    function selectCategory(cat) {
+      wishlistOnly = false;
+      activeCategory = CATEGORY_META[cat] ? cat : 'all';
+
+      const newUrl = activeCategory === 'all' ? 'collection.html' : `collection.html?cat=${activeCategory}`;
+      window.history.replaceState({}, '', newUrl);
+
+      updateHeaderBanner();
+      updateMainTabs();
+      renderCategoryPills();
+      applyFiltersAndRender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function viewAllAvailable() {
+      resetDrawerFilters(false);
+      selectCategory('all');
+    }
+
+    function toggleWishlistFilter() {
+      wishlistOnly = !wishlistOnly;
+      updateHeaderBanner();
+      updateMainTabs();
+      renderCategoryPills();
+      applyFiltersAndRender();
+    }
+
+    function updateHeaderBanner() {
+      if (wishlistOnly) {
+        document.getElementById('breadcrumb-cat').textContent = 'Saved Wishlist';
+        document.getElementById('collection-title').textContent = 'Saved Wishlist';
+        document.getElementById('collection-subtitle').textContent = 'Your curated favorites saved for Cash On Delivery checkout.';
+        return;
+      }
+      const meta = CATEGORY_META[activeCategory] || CATEGORY_META.all;
+      document.getElementById('breadcrumb-cat').textContent = meta.title;
+      document.getElementById('collection-title').textContent = meta.title;
+      document.getElementById('collection-subtitle').textContent = meta.subtitle;
+    }
+
+    // Fabric Filter
+    function toggleFabricFilter(fabric) {
+      selectedFabric = fabric;
+      document.querySelectorAll('.fabric-pill').forEach(btn => {
+        const isMatch = btn.dataset.fabric === fabric;
+        btn.classList.toggle('bg-brand-black', isMatch);
+        btn.classList.toggle('text-white', isMatch);
+        btn.classList.toggle('border-brand-black', isMatch);
+        btn.classList.toggle('border-gray-300', !isMatch);
+      });
+      applyFiltersAndRender();
+    }
+
+    // Clear individual filter from chip
+    function clearSingleFilter(type) {
+      if (type === 'gender') document.querySelector('input[name="filter-gender"][value="all"]').checked = true;
+      if (type === 'season') document.querySelector('input[name="filter-season"][value="all"]').checked = true;
+      if (type === 'stitch') document.querySelector('input[name="filter-stitch"][value="all"]').checked = true;
+      if (type === 'price') document.querySelector('input[name="filter-price"][value="all"]').checked = true;
+      if (type === 'fabric') {
+        toggleFabricFilter('all');
+        return;
+      }
+      applyFiltersAndRender();
+    }
+
+    // Grid Column Switcher
+    function setGridCols(cols) {
+      gridCols = cols;
+      const grid = document.getElementById('product-grid');
+      grid.classList.remove('lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4');
+      grid.classList.add(GRID_CLASS_MAP[cols] || 'lg:grid-cols-4');
+
+      [2, 3, 4].forEach(n => {
+        const btn = document.getElementById(`grid-btn-${n}`);
+        btn.classList.toggle('text-brand-black', n === cols);
+        btn.classList.toggle('text-brand-muted', n !== cols);
+      });
+    }
+
+    // Render Active Filter Chips
+    function renderActiveChips(chips) {
+      const container = document.getElementById('active-chips');
+      if (chips.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        container.classList.remove('flex');
+        return;
+      }
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+      container.innerHTML = chips.map(chip => `
+        <button
+          type="button"
+          onclick="clearSingleFilter('${chip.type}')"
+          class="inline-flex items-center gap-2 bg-brand-beige px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase text-brand-black border border-gray-200 hover:border-brand-black transition"
+        >
+          <span>${chip.label}</span>
+          <span aria-hidden="true" class="text-xs leading-none">&times;</span>
+        </button>
+      `).join('') + `
+        <button type="button" onclick="resetDrawerFilters()" class="text-[10px] tracking-[0.2em] uppercase underline text-brand-muted hover:text-brand-black ml-1">
+          Clear All
+        </button>
+      `;
+    }
+
+    // Filter + Sort + Render Products
+    function applyFiltersAndRender() {
+      const genderVal = document.querySelector('input[name="filter-gender"]:checked')?.value || 'all';
+      const seasonVal = document.querySelector('input[name="filter-season"]:checked')?.value || 'all';
+      const stitchVal = document.querySelector('input[name="filter-stitch"]:checked')?.value || 'all';
+      const priceVal = document.querySelector('input[name="filter-price"]:checked')?.value || 'all';
+      const sortVal = document.getElementById('sort-select').value;
+
+      const chips = [];
+      if (genderVal !== 'all') chips.push({ type: 'gender', label: genderVal });
+      if (seasonVal !== 'all') chips.push({ type: 'season', label: seasonVal });
+      if (stitchVal !== 'all') chips.push({ type: 'stitch', label: stitchVal });
+      if (selectedFabric !== 'all') chips.push({ type: 'fabric', label: selectedFabric });
+      if (priceVal !== 'all') {
+        const priceLabels = {
+          'under-5000': 'Under PKR 5,000',
+          '5000-10000': 'PKR 5,000 – 10,000',
+          'above-10000': 'Above PKR 10,000'
+        };
+        chips.push({ type: 'price', label: priceLabels[priceVal] || priceVal });
+      }
+
+      renderActiveChips(chips);
+
+      const badge = document.getElementById('active-filter-badge');
+      if (chips.length > 0) {
+        badge.textContent = chips.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      let filtered = PRODUCTS.filter(p => {
+        if (wishlistOnly && !wishlist.includes(p.id)) return false;
+        if (!wishlistOnly && activeCategory !== 'all' && !p.categories.includes(activeCategory)) return false;
+        if (genderVal !== 'all' && p.gender !== genderVal) return false;
+        if (seasonVal !== 'all' && p.season !== seasonVal) return false;
+        if (stitchVal !== 'all' && p.stitch !== stitchVal) return false;
+        if (selectedFabric !== 'all' && p.fabric !== selectedFabric) return false;
+        if (priceVal === 'under-5000' && p.price >= 5000) return false;
+        if (priceVal === '5000-10000' && (p.price < 5000 || p.price > 10000)) return false;
+        if (priceVal === 'above-10000' && p.price <= 10000) return false;
+        return true;
+      });
+
+      // Sort
+      if (sortVal === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'newest') {
+        filtered.sort((a, b) => b.id.localeCompare(a.id));
+      } else {
+        filtered.sort((a, b) => a.featuredOrder - b.featuredOrder);
+      }
+
+      document.getElementById('product-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'Product' : 'Products'}`;
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+      const emptyTitle = document.getElementById('empty-title');
+      const emptyDesc = document.getElementById('empty-desc');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (wishlistOnly) {
+          emptyTitle.textContent = 'Your wishlist is empty';
+          emptyDesc.textContent = 'Tap the heart icon on any suit to save it here for Cash On Delivery checkout.';
+          emptyResetBtn.classList.add('hidden');
+        } else {
+          emptyTitle.textContent = 'No products to show';
+          emptyDesc.textContent = chips.length > 0
+            ? 'No products matched your selected filters. Reset filters or view all available suits.'
+            : 'Products for this collection will be added soon. Browse our available Women Khaddar 3-Piece and Men Wash & Wear suits.';
+          emptyResetBtn.classList.toggle('hidden', chips.length === 0);
+        }
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((product, idx) => {
+        const isWished = wishlist.includes(product.id);
+        return `
+          <article class="product-card reveal-card group flex flex-col" style="transition-delay: ${(idx % 4) * 65}ms;">
+            <!-- Portrait Image Frame -->
+            <div class="relative aspect-[3/4] bg-brand-beige overflow-hidden">
+              <a href="product.html?id=${product.id}" class="block w-full h-full">
+                <img
+                  src="${product.img1}"
+                  alt="${product.title}"
+                  loading="lazy"
+                  class="product-img-primary w-full h-full object-cover object-center"
+                />
+                <img
+                  src="${product.img2}"
+                  alt="${product.title} Detail"
+                  loading="lazy"
+                  class="product-img-secondary absolute inset-0 w-full h-full object-cover object-center opacity-0"
+                />
+              </a>
+
+              <!-- Minimal Top-Left Badge -->
+              ${product.badge ? `
+                <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-sm text-brand-black px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase font-medium pointer-events-none">
+                  ${product.badge}
+                </span>
+              ` : ''}
+
+              <!-- Top-Right Wishlist Heart -->
+              <button
+                type="button"
+                onclick="toggleWishlist('${product.id}', this)"
+                aria-label="Save to Wishlist"
+                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/85 backdrop-blur-sm flex items-center justify-center text-brand-black hover:bg-white transition"
+              >
+                <svg class="w-4 h-4 ${isWished ? 'fill-brand-crimson text-brand-crimson' : 'fill-none'}" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </button>
+
+              <!-- Desktop Hover Quick-Add Size Bar -->
+              <div class="quick-add-bar hidden sm:block absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md border-t border-gray-200 p-3">
+                <p class="text-[9px] tracking-[0.22em] uppercase text-brand-muted text-center mb-2">Quick Add</p>
+                <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                  ${product.sizes.map(size => `
+                    <button
+                      type="button"
+                      onclick="addToCart('${product.id}', '${size}')"
+                      class="min-w-[34px] px-2.5 py-1.5 border border-gray-300 text-[10px] tracking-[0.15em] uppercase hover:bg-brand-black hover:text-white hover:border-brand-black transition"
+                    >
+                      ${size}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Minimalist Product Details -->
+            <div class="pt-3.5 flex-1 flex flex-col justify-between">
+              <div>
+                <a href="product.html?id=${product.id}" class="block font-serif text-base sm:text-lg tracking-[0.03em] text-brand-black hover:text-brand-gold transition leading-snug">
+                  ${product.title}
+                </a>
+                <p class="text-[10.5px] sm:text-[11px] text-brand-muted font-light mt-0.5">
+                  ${product.subtitle}
+                </p>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="font-medium tracking-wide">PKR ${product.price.toLocaleString()}</span>
+                  ${product.oldPrice ? `<span class="text-brand-muted line-through text-[11px]">PKR ${product.oldPrice.toLocaleString()}</span>` : ''}
+                </div>
+
+                <!-- Mobile Quick-Add Button -->
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}', '${product.sizes[0]}')"
+                  class="sm:hidden text-[9.5px] tracking-[0.18em] uppercase underline font-medium text-brand-black"
+                >
+                  + Bag
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      observeCards();
+    }
+
+    // Staggered Scroll Observer
+    function observeCards() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal-card').forEach(card => observer.observe(card));
+    }
+
+    function resetDrawerFilters(shouldRender = true) {
+      selectedFabric = 'all';
+      document.querySelector('input[name="filter-gender"][value="all"]').checked = true;
+      document.querySelector('input[name="filter-season"][value="all"]').checked = true;
+      document.querySelector('input[name="filter-stitch"][value="all"]').checked = true;
+      document.querySelector('input[name="filter-price"][value="all"]').checked = true;
+      document.getElementById('sort-select').value = 'featured';
+
+      document.querySelectorAll('.fabric-pill').forEach(btn => {
+        const isAll = btn.dataset.fabric === 'all';
+        btn.classList.toggle('bg-brand-black', isAll);
+        btn.classList.toggle('text-white', isAll);
+        btn.classList.toggle('border-brand-black', isAll);
+        btn.classList.toggle('border-gray-300', !isAll);
+      });
+
+      if (shouldRender) applyFiltersAndRender();
+    }
+
+    // Wishlist Toggle
+    function toggleWishlist(productId, btn) {
+      const idx = wishlist.indexOf(productId);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('Removed from Wishlist');
+      } else {
+        wishlist.push(productId);
+        showToast('Saved to Wishlist');
+      }
+      localStorage.setItem('kc_wishlist', JSON.stringify(wishlist));
+      updateCounters();
+
+      btn.classList.remove('heart-pop');
+      void btn.offsetWidth;
+      btn.classList.add('heart-pop');
+      applyFiltersAndRender();
+    }
+
+    // Add to COD Cart
+    function addToCart(productId, size) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          size: size,
+          img: product.img1,
+          qty: 1
+        });
+      }
+
+      localStorage.setItem('kc_cart', JSON.stringify(cart));
+      updateCounters();
+      renderCartDrawer();
+      showToast(`Added (${size}) to Bag`);
+    }
+
+    function updateCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      localStorage.setItem('kc_cart', JSON.stringify(cart));
+      updateCounters();
+      renderCartDrawer();
+    }
+
+    function updateCounters() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = `(${totalItems})`;
+      document.getElementById('header-wishlist-count').textContent = `(${wishlist.length})`;
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center space-y-2">
+            <p class="font-serif text-xl uppercase tracking-wider">Your Bag is Empty</p>
+            <p class="text-xs text-brand-muted font-light">Select a size on any suit to add it for Cash On Delivery.</p>
+          </div>
+        `;
+        subtotalEl.textContent = 'PKR 0';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="py-4 flex gap-3.5">
+            <img src="${item.img}" alt="${item.title}" class="w-16 h-[88px] object-cover bg-brand-beige shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-sm tracking-wide truncate">${item.title}</h4>
+              <p class="text-[10px] tracking-[0.2em] uppercase text-brand-muted mt-0.5">Size: ${item.size}</p>
+              <p class="text-xs font-medium mt-1">PKR ${(item.price * item.qty).toLocaleString()}</p>
+              <div class="flex items-center gap-3 mt-2">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 border border-gray-300 text-xs flex items-center justify-center hover:border-brand-black">-</button>
+                <span class="text-xs">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 border border-gray-300 text-xs flex items-center justify-center hover:border-brand-black">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = `PKR ${subtotal.toLocaleString()}`;
+    }
+
+    // Drawer Controls
+    function openSideDrawer() {
+      const drawer = document.getElementById('side-drawer');
+      drawer.classList.remove('pointer-events-none');
+      document.getElementById('side-backdrop').classList.replace('opacity-0', 'opacity-100');
+      document.getElementById('side-panel').classList.replace('-translate-x-full', 'translate-x-0');
+    }
+    function closeSideDrawer() {
+      const drawer = document.getElementById('side-drawer');
+      document.getElementById('side-backdrop').classList.replace('opacity-100', 'opacity-0');
+      document.getElementById('side-panel').classList.replace('translate-x-0', '-translate-x-full');
+      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+    }
+
+    function openFilterDrawer() {
+      const drawer = document.getElementById('filter-drawer');
+      drawer.classList.remove('pointer-events-none');
+      document.getElementById('filter-backdrop').classList.replace('opacity-0', 'opacity-100');
+      document.getElementById('filter-panel').classList.replace('-translate-x-full', 'translate-x-0');
+    }
+    function closeFilterDrawer() {
+      const drawer = document.getElementById('filter-drawer');
+      document.getElementById('filter-backdrop').classList.replace('opacity-100', 'opacity-0');
+      document.getElementById('filter-panel').classList.replace('translate-x-0', '-translate-x-full');
+      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.remove('pointer-events-none');
+      document.getElementById('cart-backdrop').classList.replace('opacity-0', 'opacity-100');
+      document.getElementById('cart-panel').classList.replace('translate-x-full', 'translate-x-0');
+    }
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      document.getElementById('cart-backdrop').classList.replace('opacity-100', 'opacity-0');
+      document.getElementById('cart-panel').classList.replace('translate-x-0', 'translate-x-full');
+      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+    }
+
+    // Toast Notification
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    // Footer Brand Scroll Reveal
+    const footerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.getElementById('footer-brand-text').classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    footerObserver.observe(document.getElementById('footer-brand-trigger'));
+
+    // Boot
+    updateCounters();
+    updateHeaderBanner();
+    updateMainTabs();
+    renderCategoryPills();
+    applyFiltersAndRender();
+  </script>
+</body>
+</html>

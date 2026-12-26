@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="DETAIL VIEW">
+  <rect width="900" height="1200" fill="#4A2630"/>
+  <rect x="48" y="48" width="804" height="1104" fill="none" stroke="#CDB08A" stroke-width="1.5" stroke-opacity="0.45"/>
+  <line x1="360" y1="530" x2="540" y2="530" stroke="#CDB08A" stroke-width="1.5"/>
+  <text x="450" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="8" fill="#CDB08A">KHAN COLLECTION</text>
+  <text x="450" y="605" text-anchor="middle" font-family="Georgia, serif" font-size="44" letter-spacing="5" fill="#FFFFFF">DETAIL VIEW</text>
+  <text x="450" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="6" fill="#CDB08A">ZOYA HERITAGE • STITCHED</text>
+  <text x="450" y="1095" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="5" fill="#CDB08A" fill-opacity="0.8">PHOTO COMING SOON</text>
+</svg>

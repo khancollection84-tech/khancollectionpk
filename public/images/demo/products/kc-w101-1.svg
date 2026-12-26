@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="KHADDAR 3-PIECE">
+  <rect width="900" height="1200" fill="#3B2F2A"/>
+  <rect x="48" y="48" width="804" height="1104" fill="none" stroke="#C8B294" stroke-width="1.5" stroke-opacity="0.45"/>
+  <line x1="360" y1="530" x2="540" y2="530" stroke="#C8B294" stroke-width="1.5"/>
+  <text x="450" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="8" fill="#C8B294">KHAN COLLECTION</text>
+  <text x="450" y="605" text-anchor="middle" font-family="Georgia, serif" font-size="44" letter-spacing="5" fill="#F6F3EE">KHADDAR 3-PIECE</text>
+  <text x="450" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="6" fill="#C8B294">GULBAHAR • UNSTITCHED</text>
+  <text x="450" y="1095" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="5" fill="#C8B294" fill-opacity="0.8">PHOTO COMING SOON</text>
+</svg>

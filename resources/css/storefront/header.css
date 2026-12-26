@@ -1,0 +1,88 @@
+/*
+ * Header modes:
+ *  - default      : sticky white header (all pages except home / checkout)
+ *  - transparent  : home page — fixed over the hero, white text, turns solid after scroll
+ * The `.is-solid` class is toggled by resources/js/storefront/header.js.
+ */
+.site-header { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, top 0.3s ease; }
+
+.site-header[data-transparent='true'] {
+    position: fixed;
+    top: var(--announcement-h, 34px);
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    color: #fff;
+    border-bottom-color: rgb(255 255 255 / 0.15);
+}
+.site-header[data-transparent='true'] .header-tabs {
+    background-color: transparent;
+    border-top-color: rgb(255 255 255 / 0.15);
+}
+.site-header[data-transparent='true'] .main-tab { color: rgb(255 255 255 / 0.78); }
+.site-header[data-transparent='true'] .main-tab:hover,
+.site-header[data-transparent='true'] .main-tab[aria-current='page'] { color: #fff; }
+.site-header[data-transparent='true'] .header-sub { color: rgb(255 255 255 / 0.75); }
+
+.site-header[data-transparent='true'].is-solid {
+    top: 0;
+    background-color: rgb(255 255 255 / 0.97);
+    color: var(--color-brand-black);
+    border-bottom-color: var(--color-gray-200);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+.site-header[data-transparent='true'].is-solid .header-tabs {
+    background-color: #fff;
+    border-top-color: var(--color-gray-100);
+}
+.site-header[data-transparent='true'].is-solid .main-tab { color: var(--color-brand-muted); }
+.site-header[data-transparent='true'].is-solid .main-tab:hover,
+.site-header[data-transparent='true'].is-solid .main-tab[aria-current='page'] { color: var(--color-brand-black); }
+.site-header[data-transparent='true'].is-solid .header-sub { color: var(--color-brand-muted); }
+
+/* Main tabs (All | Women | Men | Winter | Summer) */
+.main-tab {
+    color: var(--color-brand-muted);
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+.main-tab:hover { color: var(--color-brand-black); }
+.main-tab[aria-current='page'] {
+    color: var(--color-brand-black);
+    border-bottom-color: currentColor;
+}
+
+/* Black lettering in the logo would sink into the hero photo: add a soft light halo (no box) only while the header floats over it. */
+.site-header[data-transparent='true']:not(.is-solid) .header-logo {
+    filter: drop-shadow(0 0 5px rgb(255 255 255 / 0.7)) drop-shadow(0 0 1px rgb(255 255 255 / 0.9));
+}
+
+/* Announcement marquee: two identical cycles; the track slides one cycle width for a gapless loop.
+   Each cycle is at least one viewport wide and spreads its items evenly, so the bar is never half empty. */
+.announce-track {
+    display: flex;
+    width: max-content;
+    animation: announce-scroll 28s linear infinite;
+}
+.announce-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100vw;
+    gap: 1.5rem;
+    padding: 0 0.75rem;
+}
+.announce-item { white-space: nowrap; }
+.announce-dot { font-size: 0.6em; opacity: 0.55; }
+.announce:hover .announce-track { animation-play-state: paused; }
+@keyframes announce-scroll {
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .announce-track { animation: none; width: 100%; justify-content: center; }
+    .announce-group { min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: 0.25rem; }
+    .announce-group[aria-hidden='true'] { display: none; }
+    .announce-dot { display: none; }
+    .announce-group .announce-item:nth-of-type(n + 2) { display: none; }
+}

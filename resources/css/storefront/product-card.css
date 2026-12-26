@@ -1,0 +1,22 @@
+/* Product card: dual-layer crossfade, subtle zoom and quick-add slide-up (from collection.html). */
+.product-img-primary,
+.product-img-secondary {
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.product-card:hover .product-img-primary { transform: scale(1.04); }
+.product-card:hover .product-img-secondary { opacity: 1; transform: scale(1.04); }
+
+.quick-add-bar {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.product-card:hover .quick-add-bar { transform: translateY(0); opacity: 1; }
+
+/* Wishlist heart: filled crimson when saved (aria-pressed is toggled by bag.js). */
+[data-wishlist-toggle] svg { transition: fill 0.2s ease, stroke 0.2s ease, transform 0.2s ease; }
+[data-wishlist-toggle][aria-pressed='true'] svg { fill: #8B2635; stroke: #8B2635; }
+[data-wishlist-toggle]:active svg { transform: scale(0.88); }
+[data-add-to-cart][aria-busy='true'],
+[data-wishlist-toggle][aria-busy='true'] { opacity: 0.6; pointer-events: none; }

@@ -1,0 +1,53 @@
+/*
+ * Drawers + search overlay. Hidden state uses `visibility` so closed panels are not
+ * focusable or announced; JS toggles `.is-open` (see resources/js/storefront/drawers.js).
+ */
+.drawer {
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+}
+.drawer.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.drawer__backdrop { opacity: 0; transition: opacity 0.3s ease; }
+.drawer.is-open .drawer__backdrop { opacity: 1; }
+
+.drawer__panel { transition: transform 0.3s ease-out; }
+.drawer__panel--left { transform: translateX(-100%); }
+.drawer__panel--right { transform: translateX(100%); }
+.drawer.is-open .drawer__panel { transform: translateX(0); }
+
+/* Search overlay (drops down from the top) */
+.search-overlay,
+.lightbox {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.search-overlay.is-open,
+.lightbox.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+/* Toast */
+.toast {
+    transform: translateY(5rem);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.toast.is-visible { transform: translateY(0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer, .drawer__backdrop, .drawer__panel, .search-overlay, .lightbox, .toast { transition: none; }
+}
+
+/* Menu tree chevron: points down when folded, up when the branch is open. */
+.tree-toggle svg { transform: rotate(0deg); }
+.tree-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }

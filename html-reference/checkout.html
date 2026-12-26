@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash On Delivery Checkout | KHAN COLLECTION</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#141414',
+              charcoal: '#262626',
+              muted: '#6E6A64',
+              beige: '#F6F3EE',
+              sand: '#EAE4DA',
+              gold: '#9E7E53',
+              crimson: '#8B2635'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F6F3EE; }
+    ::-webkit-scrollbar-thumb { background: #C8C1B6; }
+    ::-webkit-scrollbar-thumb:hover { background: #141414; }
+
+    /* Smooth Entrance Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Order Summary Accordion */
+    .summary-drawer-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease;
+    }
+    .summary-drawer-body.open {
+      max-height: 900px;
+      opacity: 1;
+    }
+
+    /* Smooth Receipt Fade-In */
+    @keyframes receiptAppear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .receipt-animate {
+      animation: receiptAppear 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth Scroll Reveal for Bottom Footer Giant Brand Title */
+    .footer-brand-reveal {
+      opacity: 0;
+      transform: translateY(55px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .footer-brand-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-black font-sans antialiased selection:bg-brand-black selection:text-white">
+
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-brand-black text-white text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase py-2.5 px-3 text-center relative z-50">
+    <p class="truncate">Cash On Delivery Nationwide &bull; Free Shipping Above PKR 5,000</p>
+  </div>
+
+  <!-- ==================== 2. CLEAN CHECKOUT HEADER ==================== -->
+  <header class="sticky top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md text-brand-black border-b border-gray-200">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-14 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Left: Back to Shopping -->
+      <a href="collection.html" class="flex items-center gap-2 text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-brand-muted hover:text-brand-black transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+        <span class="hidden sm:inline">Continue Shopping</span>
+        <span class="sm:hidden">Shop</span>
+      </a>
+
+      <!-- Center: Brand Wordmark -->
+      <a href="index.html" class="text-center shrink-0">
+        <span class="font-serif text-[15px] sm:text-2xl md:text-3xl font-semibold tracking-[0.14em] sm:tracking-[0.24em] uppercase block leading-none whitespace-nowrap">
+          KHAN COLLECTION
+        </span>
+        <span class="text-[7px] sm:text-[9px] tracking-[0.32em] sm:tracking-[0.4em] uppercase text-brand-muted block mt-1">
+          Couture &bull; Pret
+        </span>
+      </a>
+
+      <!-- Right: COD Security Label -->
+      <div class="flex items-center gap-1.5 text-[9.5px] sm:text-[10px] tracking-[0.2em] uppercase text-brand-muted">
+        <svg class="w-3.5 h-3.5 text-brand-black shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+        <span class="hidden sm:inline">Secure COD</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. MOBILE COLLAPSIBLE ORDER SUMMARY BAR ==================== -->
+  <div id="mobile-summary-bar" class="lg:hidden bg-brand-beige/70 border-b border-gray-200">
+    <button type="button" onclick="toggleMobileSummary()" class="w-full px-4 py-3.5 flex items-center justify-between text-xs">
+      <span class="flex items-center gap-2 tracking-[0.18em] uppercase font-medium">
+        <span id="mobile-summary-toggle-text">Show Order Summary</span>
+        <svg id="mobile-summary-chevron" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </span>
+      <span id="mobile-bar-total" class="font-semibold text-sm">PKR 0</span>
+    </button>
+
+    <div id="mobile-summary-drawer" class="summary-drawer-body px-4">
+      <div id="mobile-summary-items" class="divide-y divide-gray-200/80 border-t border-gray-200/80 py-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MAIN CHECKOUT CONTAINER ==================== -->
+  <main class="max-w-[1320px] mx-auto px-4 sm:px-8 py-8 sm:py-14 min-h-[65vh]">
+
+    <!-- STATE A: EMPTY BAG STATE -->
+    <div id="empty-bag-state" class="hidden py-20 text-center max-w-md mx-auto space-y-4 reveal-up">
+      <p class="text-[10px] tracking-[0.3em] uppercase text-brand-muted">Shopping Bag</p>
+      <h1 class="font-serif text-3xl sm:text-4xl tracking-[0.08em] uppercase font-normal">Your Bag Is Empty</h1>
+      <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed">
+        Add your preferred ensembles to your shopping bag to place a Cash On Delivery order anywhere in Pakistan.
+      </p>
+      <div class="pt-3">
+        <a href="collection.html" class="inline-block bg-brand-black text-white px-9 py-3.5 text-[11px] tracking-[0.25em] uppercase font-medium hover:bg-brand-charcoal transition">
+          Explore Collections
+        </a>
+      </div>
+    </div>
+
+    <!-- STATE B: ACTIVE SPLIT CHECKOUT LAYOUT -->
+    <div id="checkout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- LEFT COLUMN: Customer & Shipping Form (7 Columns) -->
+      <div class="lg:col-span-7 reveal-up">
+        <div class="mb-7">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-brand-muted mb-1">Step 1 of 1 &bull; Express COD</p>
+          <h1 class="font-serif text-2xl sm:text-4xl tracking-[0.08em] uppercase font-normal">
+            Delivery Details
+          </h1>
+        </div>
+
+        <form id="cod-checkout-form" onsubmit="handlePlaceCodOrder(event)" class="space-y-6">
+          <!-- Contact Information -->
+          <div class="space-y-5">
+            <h2 class="text-[10px] tracking-[0.26em] uppercase font-semibold text-brand-muted border-b border-gray-200 pb-2">
+              Contact Information
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  id="cust-name"
+                  required
+                  placeholder="Enter your full name"
+                  class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                  Mobile / WhatsApp Number *
+                </label>
+                <input
+                  type="tel"
+                  id="cust-phone"
+                  required
+                  placeholder="0300 1234567"
+                  class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                Email Address (Optional — For Order Updates)
+              </label>
+              <input
+                type="email"
+                id="cust-email"
+                placeholder="name@example.com"
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="space-y-5 pt-3">
+            <h2 class="text-[10px] tracking-[0.26em] uppercase font-semibold text-brand-muted border-b border-gray-200 pb-2">
+              Shipping Address (Pakistan)
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                  City *
+                </label>
+                <select
+                  id="cust-city"
+                  required
+                  class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+                >
+                  <option value="">Select City</option>
+                  <option value="Karachi">Karachi</option>
+                  <option value="Lahore">Lahore</option>
+                  <option value="Islamabad">Islamabad</option>
+                  <option value="Rawalpindi">Rawalpindi</option>
+                  <option value="Faisalabad">Faisalabad</option>
+                  <option value="Multan">Multan</option>
+                  <option value="Peshawar">Peshawar</option>
+                  <option value="Sialkot">Sialkot</option>
+                  <option value="Gujranwala">Gujranwala</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Quetta">Quetta</option>
+                  <option value="Other City">Other City (Pakistan)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                  Area / Sector / Town *
+                </label>
+                <input
+                  type="text"
+                  id="cust-area"
+                  required
+                  placeholder="e.g. DHA Phase 6 / Gulberg III"
+                  class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                Complete Street Address &amp; House No. *
+              </label>
+              <input
+                type="text"
+                id="cust-address"
+                required
+                placeholder="House / Flat No., Street, Landmark"
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                Order Notes / Custom Stitching Instructions (Optional)
+              </label>
+              <input
+                type="text"
+                id="cust-notes"
+                placeholder="Delivery timing preference or tailoring note..."
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+          </div>
+
+          <!-- Payment Method Box (COD Only) -->
+          <div class="pt-3 space-y-3">
+            <h2 class="text-[10px] tracking-[0.26em] uppercase font-semibold text-brand-muted border-b border-gray-200 pb-2">
+              Payment Method
+            </h2>
+
+            <div class="border border-brand-black bg-brand-beige/45 p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="mt-0.5 w-4 h-4 rounded-full border-4 border-brand-black bg-white shrink-0"></span>
+              <div>
+                <p class="text-xs tracking-[0.2em] uppercase font-semibold text-brand-black">
+                  Cash On Delivery (COD)
+                </p>
+                <p class="text-xs text-brand-muted font-light mt-1 leading-relaxed">
+                  Pay in cash to the courier rider upon receiving your parcel at your doorstep. No advance payment required.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Order Button -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full bg-brand-black text-white py-4 text-[11px] tracking-[0.26em] uppercase font-medium hover:bg-brand-charcoal transition-all duration-300"
+            >
+              Complete COD Order &bull; <span id="btn-order-total">PKR 0</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN: Sticky Order Summary Panel (5 Columns) -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 bg-brand-beige/45 border border-gray-200 p-6 sm:p-8 reveal-up" style="transition-delay: 110ms;">
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
+          <h2 class="text-xs tracking-[0.24em] uppercase font-semibold">Order Summary</h2>
+          <span id="summary-item-count" class="text-[10px] tracking-[0.2em] uppercase text-brand-muted">0 Items</span>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="desktop-summary-items" class="divide-y divide-gray-200 max-h-[360px] overflow-y-auto pr-1">
+          <!-- Items injected dynamically -->
+        </div>
+
+        <!-- Totals Breakdown -->
+        <div class="border-t border-gray-200 pt-4 mt-4 space-y-2.5 text-xs">
+          <div class="flex justify-between text-brand-muted">
+            <span>Subtotal</span>
+            <span id="summary-subtotal" class="text-brand-black">PKR 0</span>
+          </div>
+          <div class="flex justify-between text-brand-muted">
+            <span>Nationwide COD Shipping</span>
+            <span id="summary-shipping" class="text-brand-black">PKR 0</span>
+          </div>
+          <div class="border-t border-gray-200 pt-3 mt-3 flex justify-between items-baseline">
+            <span class="text-xs tracking-[0.22em] uppercase font-semibold">Total Payable (COD)</span>
+            <span id="summary-grand-total" class="font-serif text-2xl font-semibold">PKR 0</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- STATE C: ORDER CONFIRMATION RECEIPT -->
+    <div id="order-receipt-state" class="hidden max-w-2xl mx-auto border border-gray-200 bg-brand-beige/30 p-7 sm:p-12 text-center space-y-6 receipt-animate">
+      <div class="w-12 h-12 rounded-full border border-brand-black mx-auto flex items-center justify-center">
+        <svg class="w-5 h-5 text-brand-black" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+
+      <div>
+        <p class="text-[10px] tracking-[0.32em] uppercase text-brand-gold mb-1.5">Order Confirmed</p>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.08em] uppercase font-normal">
+          Thank You For Your Order
+        </h2>
+        <p class="text-xs text-brand-muted font-light mt-2 max-w-md mx-auto leading-relaxed">
+          Your Cash On Delivery order has been placed. Our team will send a confirmation message on your WhatsApp shortly.
+        </p>
+      </div>
+
+      <!-- Crisp Receipt Box -->
+      <div class="bg-white border border-gray-200 p-5 sm:p-6 text-left text-xs space-y-3">
+        <div class="flex justify-between border-b border-gray-100 pb-2.5">
+          <span class="text-brand-muted uppercase tracking-[0.18em] text-[10px]">Order Number</span>
+          <span id="receipt-order-id" class="font-semibold tracking-wider">#KC-0000</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-100 pb-2.5">
+          <span class="text-brand-muted uppercase tracking-[0.18em] text-[10px]">Recipient</span>
+          <span id="receipt-customer" class="font-medium">—</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-100 pb-2.5 gap-4">
+          <span class="text-brand-muted uppercase tracking-[0.18em] text-[10px] shrink-0">Delivery Address</span>
+          <span id="receipt-address" class="text-right font-light">—</span>
+        </div>
+        <div class="flex justify-between pt-1">
+          <span class="text-brand-muted uppercase tracking-[0.18em] text-[10px]">Cash Payable On Delivery</span>
+          <span id="receipt-total" class="font-semibold text-sm">PKR 0</span>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="account.html" class="w-full sm:w-auto border border-brand-black px-7 py-3 text-[10px] tracking-[0.22em] uppercase hover:bg-brand-black hover:text-white transition">
+          Track Order Status
+        </a>
+        <a href="collection.html" class="w-full sm:w-auto bg-brand-black text-white px-7 py-3 text-[10px] tracking-[0.22em] uppercase hover:bg-brand-charcoal transition">
+          Continue Shopping
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== 5. CLEAN MINIMALIST FOOTER (SYNCED WITH SITE) ==================== -->
+  <footer class="bg-brand-beige/60 pt-12 sm:pt-14 pb-0 px-4 sm:px-8 text-brand-black overflow-hidden border-t border-gray-200">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 text-xs">
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="contact.html" class="hover:text-brand-black transition">Contact Us</a></li>
+            <li><a href="account.html" class="hover:text-brand-black transition">Track Your Order</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Shipping &amp; COD Policy</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Returns &amp; Exchange</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Information</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="index.html" class="hover:text-brand-black transition">About Khan Collection</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Custom Stitching</a></li>
+            <li><a href="contact.html#policies" class="hover:text-brand-black transition">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="collection.html?cat=stitched" class="hover:text-brand-black transition">Stitched</a></li>
+            <li><a href="collection.html?cat=unstitched" class="hover:text-brand-black transition">Unstitched</a></li>
+            <li><a href="collection.html?cat=velvet" class="hover:text-brand-black transition">Velvet</a></li>
+            <li><a href="collection.html?cat=formals" class="hover:text-brand-black transition">Formals</a></li>
+          </ul>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Connect</h4>
+          <p class="text-brand-muted leading-relaxed mb-4">
+            WhatsApp: +92 300 0000000<br />
+            support@khancollection.pk
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+            </a>
+            <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2a9.93 9.93 0 00-8.44 15.17L2 22l4.97-1.56A9.94 9.94 0 1012.03 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11px] text-brand-muted tracking-wider">
+        <p>&copy; 2026 KHAN COLLECTION. All Rights Reserved.</p>
+        <p class="uppercase tracking-[0.18em] sm:tracking-[0.2em] text-brand-black font-medium">Payment Method: Cash On Delivery (COD) Only</p>
+      </div>
+    </div>
+
+    <div id="footer-brand-trigger" class="w-full overflow-hidden pt-4 pb-2 select-none pointer-events-none">
+      <div id="footer-brand-text" class="footer-brand-reveal text-center">
+        <span class="block font-serif font-bold uppercase text-[8.4vw] sm:text-[8.8vw] xl:text-[128px] tracking-[0.1em] sm:tracking-[0.12em] leading-[0.92] bg-gradient-to-b from-[#141414] via-[#525252] to-[#BDBDBD] bg-clip-text text-transparent">
+          KHAN COLLECTION
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CHECKOUT JAVASCRIPT ==================== -->
+  <script>
+    let cart = JSON.parse(localStorage.getItem('kc_cart') || '[]');
+    const FREE_SHIPPING_THRESHOLD = 5000;
+    const STANDARD_SHIPPING_FEE = 250;
+
+    function renderCheckout() {
+      const emptyState = document.getElementById('empty-bag-state');
+      const checkoutGrid = document.getElementById('checkout-grid');
+      const mobileBar = document.getElementById('mobile-summary-bar');
+
+      if (cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        checkoutGrid.classList.add('hidden');
+        mobileBar.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      checkoutGrid.classList.remove('hidden');
+      mobileBar.classList.remove('hidden');
+
+      let subtotal = 0;
+      let totalQty = 0;
+
+      const itemsMarkup = cart.map((item, idx) => {
+        const lineTotal = item.price * item.qty;
+        subtotal += lineTotal;
+        totalQty += item.qty;
+        return `
+          <div class="py-3.5 flex items-center gap-3.5">
+            <div class="relative w-14 h-20 bg-brand-beige shrink-0">
+              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
+              <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand-black text-white text-[10px] flex items-center justify-center">
+                ${item.qty}
+              </span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-serif text-sm tracking-wide truncate">${item.title}</h3>
+              <p class="text-[10px] tracking-[0.2em] uppercase text-brand-muted mt-0.5">Size: ${item.size}</p>
+              <div class="flex items-center gap-2.5 mt-1.5">
+                <button type="button" onclick="updateCheckoutQty(${idx}, -1)" class="w-5 h-5 border border-gray-300 text-[11px] flex items-center justify-center hover:border-brand-black">-</button>
+                <span class="text-[11px]">${item.qty}</span>
+                <button type="button" onclick="updateCheckoutQty(${idx}, 1)" class="w-5 h-5 border border-gray-300 text-[11px] flex items-center justify-center hover:border-brand-black">+</button>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-xs font-medium">PKR ${lineTotal.toLocaleString()}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+      const grandTotal = subtotal + shipping;
+
+      document.getElementById('desktop-summary-items').innerHTML = itemsMarkup;
+      document.getElementById('mobile-summary-items').innerHTML = itemsMarkup;
+      document.getElementById('summary-item-count').textContent = `${totalQty} ${totalQty === 1 ? 'Item' : 'Items'}`;
+      document.getElementById('summary-subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'FREE' : `PKR ${shipping.toLocaleString()}`;
+      document.getElementById('summary-grand-total').textContent = `PKR ${grandTotal.toLocaleString()}`;
+      document.getElementById('mobile-bar-total').textContent = `PKR ${grandTotal.toLocaleString()}`;
+      document.getElementById('btn-order-total').textContent = `PKR ${grandTotal.toLocaleString()}`;
+    }
+
+    function updateCheckoutQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      localStorage.setItem('kc_cart', JSON.stringify(cart));
+      renderCheckout();
+    }
+
+    function toggleMobileSummary() {
+      const drawer = document.getElementById('mobile-summary-drawer');
+      const chevron = document.getElementById('mobile-summary-chevron');
+      const text = document.getElementById('mobile-summary-toggle-text');
+      const isOpen = drawer.classList.toggle('open');
+      chevron.classList.toggle('rotate-180', isOpen);
+      text.textContent = isOpen ? 'Hide Order Summary' : 'Show Order Summary';
+    }
+
+    // Place COD Order + Fire Pixel/CAPI Ready Event Hook
+    function handlePlaceCodOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const city = document.getElementById('cust-city').value;
+      const area = document.getElementById('cust-area').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+      const grandTotal = subtotal + shipping;
+
+      const orderId = 'KC-' + Math.floor(1000 + Math.random() * 9000);
+      const fullAddress = `${address}, ${area}, ${city}`;
+
+      // Save Order for Account Tracking
+      const existingOrders = JSON.parse(localStorage.getItem('kc_orders') || '[]');
+      existingOrders.unshift({
+        id: orderId,
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        customer: name,
+        phone: phone,
+        email: email,
+        address: fullAddress,
+        items: [...cart],
+        total: grandTotal,
+        status: 'Confirmed (COD)'
+      });
+      localStorage.setItem('kc_orders', JSON.stringify(existingOrders));
+
+      // Meta (Facebook) & TikTok Pixel Purchase Event Hook (Deduplicated via orderId)
+      if (typeof fbq === 'function') {
+        fbq('track', 'Purchase', { value: grandTotal, currency: 'PKR' }, { eventID: orderId });
+      }
+      if (typeof ttq !== 'undefined' && typeof ttq.track === 'function') {
+        ttq.track('CompletePayment', { value: grandTotal, currency: 'PKR', event_id: orderId });
+      }
+
+      // Clear Cart & Show Clean Receipt
+      cart = [];
+      localStorage.setItem('kc_cart', JSON.stringify(cart));
+
+      document.getElementById('checkout-grid').classList.add('hidden');
+      document.getElementById('mobile-summary-bar').classList.add('hidden');
+      document.getElementById('order-receipt-state').classList.remove('hidden');
+
+      document.getElementById('receipt-order-id').textContent = `#${orderId}`;
+      document.getElementById('receipt-customer').textContent = `${name} (${phone})`;
+      document.getElementById('receipt-address').textContent = fullAddress;
+      document.getElementById('receipt-total').textContent = `PKR ${grandTotal.toLocaleString()}`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scroll Reveal Observer
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal-up').forEach(el => scrollObserver.observe(el));
+
+    // Footer Brand Reveal
+    const footerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.getElementById('footer-brand-text').classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    footerObserver.observe(document.getElementById('footer-brand-trigger'));
+
+    // Boot
+    renderCheckout();
+  </script>
+</body>
+</html>

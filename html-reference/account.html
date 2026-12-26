@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account | KHAN COLLECTION</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#141414',
+              charcoal: '#262626',
+              muted: '#6E6A64',
+              beige: '#F6F3EE',
+              sand: '#EAE4DA',
+              gold: '#9E7E53',
+              crimson: '#8B2635'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F6F3EE; }
+    ::-webkit-scrollbar-thumb { background: #C8C1B6; }
+    ::-webkit-scrollbar-thumb:hover { background: #141414; }
+
+    /* Smooth Form Fade-Up Transition */
+    .auth-panel {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth Image Entrance Zoom */
+    .editorial-img {
+      animation: gentleZoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes gentleZoom {
+      from { transform: scale(1.07); opacity: 0.75; }
+      to { transform: scale(1); opacity: 0.9; }
+    }
+
+    /* Smooth Scroll Reveal for Bottom Footer Giant Brand Title */
+    .footer-brand-reveal {
+      opacity: 0;
+      transform: translateY(55px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .footer-brand-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-black font-sans antialiased selection:bg-brand-black selection:text-white">
+
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR (COD ONLY) ==================== -->
+  <div class="bg-brand-black text-white text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase py-2.5 px-3 text-center relative z-50">
+    <p class="truncate">Cash On Delivery Nationwide &bull; Free Shipping Above PKR 5,000</p>
+  </div>
+
+  <!-- ==================== 2. STICKY LUXURY HEADER ==================== -->
+  <header class="sticky top-0 left-0 right-0 z-40 bg-white text-brand-black border-b border-gray-200">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-8">
+      <div class="h-14 sm:h-20 flex items-center justify-between gap-1 sm:gap-2">
+
+        <!-- Left: Hamburger Drawer Trigger + Home Link -->
+        <div class="flex items-center gap-3 sm:gap-6 flex-1 min-w-0">
+          <button onclick="openSideDrawer()" aria-label="Open Menu" class="p-1.5 -ml-1.5 hover:opacity-70 transition shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+
+          <a href="index.html" class="hidden md:inline-block text-[11px] tracking-[0.22em] uppercase text-brand-muted hover:text-brand-black transition">
+            Home
+          </a>
+        </div>
+
+        <!-- Center: Brand Wordmark -->
+        <div class="text-center shrink-0 px-1">
+          <a href="index.html" class="inline-block">
+            <span class="font-serif text-[15px] sm:text-2xl md:text-3xl font-semibold tracking-[0.14em] sm:tracking-[0.24em] uppercase block leading-none whitespace-nowrap">
+              KHAN COLLECTION
+            </span>
+            <span class="text-[7px] sm:text-[9px] tracking-[0.32em] sm:tracking-[0.4em] uppercase text-brand-muted block mt-1">
+              Couture &bull; Pret
+            </span>
+          </a>
+        </div>
+
+        <!-- Right: Wishlist & Shopping Bag Counters -->
+        <div class="flex items-center justify-end gap-2.5 sm:gap-5 flex-1 min-w-0">
+          <a href="index.html" aria-label="Wishlist" class="flex items-center gap-0.5 sm:gap-1 hover:opacity-70 transition">
+            <svg class="w-[18px] h-[18px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span id="header-wishlist-count" class="text-[10px] sm:text-[11px] font-medium tracking-wider">(0)</span>
+          </a>
+
+          <a href="checkout.html" aria-label="Shopping Bag" class="flex items-center gap-0.5 sm:gap-1 hover:opacity-70 transition">
+            <svg class="w-[18px] h-[18px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span id="header-cart-count" class="text-[10px] sm:text-[11px] font-medium tracking-wider">(0)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== JAZMIN-STYLE LEFT SLIDE-OUT MENU DRAWER ==================== -->
+  <div id="side-drawer" class="fixed inset-0 z-50 pointer-events-none">
+    <div id="side-backdrop" onclick="closeSideDrawer()" class="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="side-panel" class="relative w-[320px] sm:w-[390px] max-w-[86vw] bg-white h-full flex flex-col justify-between shadow-2xl overflow-y-auto -translate-x-full transition-transform duration-300 ease-out">
+      <div>
+        <div class="pt-6 px-7 sm:px-8 pb-3">
+          <button onclick="closeSideDrawer()" aria-label="Close Menu" class="p-1 -ml-1 text-brand-black hover:opacity-60 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="px-7 sm:px-8 mt-1">
+          <ul class="divide-y divide-gray-200 border-b border-gray-200 text-[12px] tracking-[0.24em] uppercase text-brand-black font-normal">
+            <li><a href="collection.html?cat=stitched" class="block py-4 hover:pl-1.5 transition-all">Stitched</a></li>
+            <li><a href="collection.html?cat=unstitched" class="block py-4 hover:pl-1.5 transition-all">Unstitched</a></li>
+            <li><a href="collection.html?cat=velvet" class="block py-4 hover:pl-1.5 transition-all">Velvet</a></li>
+            <li><a href="collection.html?cat=formals" class="block py-4 hover:pl-1.5 transition-all">Formals</a></li>
+            <li><a href="collection.html?cat=winter" class="block py-4 hover:pl-1.5 transition-all">Winter</a></li>
+            <li><a href="collection.html?cat=summer" class="block py-4 hover:pl-1.5 transition-all">Summer</a></li>
+            <li><a href="collection.html?cat=spring" class="block py-4 hover:pl-1.5 transition-all">Spring</a></li>
+            <li><a href="collection.html?cat=khaddar" class="block py-4 hover:pl-1.5 transition-all">Khaddar</a></li>
+            <li><a href="collection.html?cat=karandi" class="block py-4 hover:pl-1.5 transition-all">Karandi</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="mt-8 bg-white">
+        <div class="border-t border-gray-200 px-7 sm:px-8 py-4 flex items-center justify-between text-brand-black">
+          <a href="#" aria-label="Facebook" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+          <a href="#" aria-label="YouTube" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="#" aria-label="TikTok" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg></a>
+          <a href="#" aria-label="LinkedIn" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+          <a href="#" aria-label="Snapchat" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-2.97 0-5.35 2.18-5.35 5.23 0 .64.11 1.38.24 1.98-.27.14-.62.21-.95.21-.42 0-.82-.13-1.08-.23-.16-.06-.34-.04-.47.06-.15.11-.22.3-.18.48.12.53.65.94 1.46 1.24.21.08.53.19.59.42.06.23-.15.56-.37.89-1.07 1.63-2.55 2.75-4.17 3.16-.24.06-.41.28-.39.53.02.25.2.45.45.5 1.15.22 2.13.45 2.66.75.24.14.37.45.48.83.14.47.34 1.12 1.11 1.12.38 0 .82-.1 1.32-.21.66-.15 1.48-.33 2.48-.33.89 0 1.66.16 2.34.31.54.12 1.01.22 1.44.22.78 0 .98-.66 1.12-1.13.11-.38.24-.69.48-.83.53-.3 1.51-.53 2.66-.75.25-.05.43-.25.45-.5.02-.25-.15-.47-.39-.53-1.62-.41-3.1-1.53-4.17-3.16-.22-.33-.43-.66-.37-.89.06-.23.38-.34.59-.42.81-.3 1.34-.71 1.46-1.24.04-.18-.03-.37-.18-.48-.13-.1-.31-.12-.47-.06-.26.1-.66.23-1.08.23-.33 0-.68-.07-.95-.21.13-.6.24-1.34.24-1.98C17.35 4.18 14.97 2 12 2z"/></svg></a>
+          <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp" class="hover:opacity-60 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg></a>
+        </div>
+
+        <div class="border-t border-gray-200 px-7 sm:px-8 py-4">
+          <a href="account.html" class="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase text-brand-black font-normal hover:opacity-70 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+            <span>Account</span>
+          </a>
+        </div>
+
+        <div class="border-t border-gray-200 px-7 sm:px-8 py-4">
+          <button type="button" onclick="alert('Shipping Region: Pakistan (PKR - Cash On Delivery)')" class="flex items-center gap-2.5 text-[11px] tracking-[0.24em] uppercase text-brand-black font-normal hover:opacity-70 transition">
+            <span>Pakistan</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 3. CLEAN MINIMALIST EDITORIAL AUTH SECTION ==================== -->
+  <main id="auth-container" class="py-10 sm:py-20 px-4 sm:px-8 bg-brand-beige/35 min-h-[78vh] flex items-center justify-center">
+    <div class="w-full max-w-[980px] bg-white border border-gray-200 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+
+      <!-- Left: Minimal Editorial Fashion Visual (Zero Clutter) -->
+      <div class="md:col-span-5 relative h-52 sm:h-64 md:h-auto bg-brand-black overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=1000&q=85"
+          alt="Khan Collection Couture"
+          class="editorial-img w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 text-white">
+          <p class="text-[9px] tracking-[0.32em] uppercase text-brand-sand mb-1">Khan Collection</p>
+          <h1 class="font-serif text-2xl sm:text-3xl font-normal tracking-[0.08em] uppercase leading-snug">
+            Client Atelier
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Clean Sign In / Create Account Forms -->
+      <div class="md:col-span-7 px-6 py-9 sm:px-12 sm:py-14 flex items-center justify-center">
+        <div class="w-full max-w-sm">
+
+          <!-- Clean Underline Tab Switcher -->
+          <div id="auth-tabs" class="grid grid-cols-2 border-b border-gray-200 mb-8">
+            <button
+              id="tab-login"
+              onclick="switchAuthTab('login')"
+              class="pb-3.5 text-[11px] tracking-[0.24em] uppercase font-semibold border-b-2 border-brand-black text-brand-black transition-all"
+            >
+              Sign In
+            </button>
+            <button
+              id="tab-register"
+              onclick="switchAuthTab('register')"
+              class="pb-3.5 text-[11px] tracking-[0.24em] uppercase font-medium border-b-2 border-transparent text-brand-muted hover:text-brand-black transition-all"
+            >
+              Create Account
+            </button>
+          </div>
+
+          <!-- ==================== FORM A: SIGN IN ==================== -->
+          <form id="form-login" onsubmit="handleLogin(event)" class="auth-panel space-y-6">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase font-normal">Welcome Back</h2>
+              <p class="text-xs text-brand-muted font-light mt-1">Sign in to view your COD orders and saved outfits.</p>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                Email
+              </label>
+              <input
+                type="email"
+                id="login-email"
+                required
+                placeholder="name@example.com"
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal">
+                  Password
+                </label>
+                <button type="button" onclick="switchAuthTab('forgot')" class="text-[10.5px] text-brand-muted hover:text-brand-black underline">
+                  Forgot?
+                </button>
+              </div>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="login-password"
+                  required
+                  placeholder="Enter password"
+                  class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 pr-9 text-sm font-light focus:outline-none transition-colors bg-transparent"
+                />
+                <button type="button" onclick="togglePassword('login-password', this)" aria-label="Toggle Password" class="absolute right-1 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-black p-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-brand-black text-white py-3.5 text-[11px] tracking-[0.26em] uppercase font-medium hover:bg-brand-charcoal transition-all duration-300"
+            >
+              Sign In
+            </button>
+
+            <p class="text-center text-xs text-brand-muted pt-1">
+              New here?
+              <button type="button" onclick="switchAuthTab('register')" class="text-brand-black font-medium underline ml-1 hover:opacity-75">
+                Create Account
+              </button>
+            </p>
+          </form>
+
+          <!-- ==================== FORM B: CREATE ACCOUNT ==================== -->
+          <form id="form-register" onsubmit="handleRegister(event)" class="auth-panel hidden space-y-5">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase font-normal">Create Account</h2>
+              <p class="text-xs text-brand-muted font-light mt-1">Register for faster Cash On Delivery orders.</p>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1">
+                Full Name
+              </label>
+              <input
+                type="text"
+                id="reg-name"
+                required
+                placeholder="e.g. Ayesha Khan"
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                id="reg-email"
+                required
+                placeholder="name@example.com"
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1">
+                WhatsApp / Mobile
+              </label>
+              <div class="flex items-center border-b border-gray-300 focus-within:border-brand-black transition-colors">
+                <span class="text-xs text-brand-muted pr-2.5 border-r border-gray-200">+92</span>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  required
+                  placeholder="300 1234567"
+                  class="w-full py-2 pl-2.5 text-sm font-light focus:outline-none bg-transparent"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1">
+                Password
+              </label>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="reg-password"
+                  required
+                  minlength="6"
+                  placeholder="Minimum 6 characters"
+                  class="w-full border-b border-gray-300 focus:border-brand-black py-2 pr-9 text-sm font-light focus:outline-none transition-colors bg-transparent"
+                />
+                <button type="button" onclick="togglePassword('reg-password', this)" aria-label="Toggle Password" class="absolute right-1 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-black p-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-brand-black text-white py-3.5 text-[11px] tracking-[0.26em] uppercase font-medium hover:bg-brand-charcoal transition-all duration-300"
+            >
+              Create Account
+            </button>
+
+            <p class="text-center text-xs text-brand-muted pt-1">
+              Already have an account?
+              <button type="button" onclick="switchAuthTab('login')" class="text-brand-black font-medium underline ml-1 hover:opacity-75">
+                Sign In
+              </button>
+            </p>
+          </form>
+
+          <!-- ==================== FORM C: FORGOT PASSWORD ==================== -->
+          <form id="form-forgot" onsubmit="handleForgot(event)" class="auth-panel hidden space-y-6">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl tracking-[0.06em] uppercase font-normal">Reset Password</h2>
+              <p class="text-xs text-brand-muted font-light mt-1">Enter your email to receive a password reset link.</p>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase font-medium text-brand-charcoal mb-1.5">
+                Email
+              </label>
+              <input
+                type="email"
+                id="forgot-email"
+                required
+                placeholder="name@example.com"
+                class="w-full border-b border-gray-300 focus:border-brand-black py-2.5 text-sm font-light focus:outline-none transition-colors bg-transparent"
+              />
+            </div>
+
+            <div id="forgot-success" class="hidden bg-brand-beige border-l-2 border-brand-black p-3.5 text-xs text-brand-black">
+              Reset link sent to your email address.
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-brand-black text-white py-3.5 text-[11px] tracking-[0.26em] uppercase font-medium hover:bg-brand-charcoal transition"
+            >
+              Send Reset Link
+            </button>
+
+            <div class="text-center">
+              <button type="button" onclick="switchAuthTab('login')" class="text-xs text-brand-muted hover:text-brand-black underline">
+                &larr; Back to Sign In
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 4. CLEAN LOGGED-IN CUSTOMER ACCOUNT PORTAL ==================== -->
+  <section id="member-dashboard" class="hidden max-w-[1280px] mx-auto px-4 sm:px-8 py-12 sm:py-16 auth-panel">
+    <!-- Top Greeting Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-gray-200 pb-6 mb-8 gap-4">
+      <div>
+        <p class="text-[10px] tracking-[0.28em] uppercase text-brand-gold mb-1">My Account</p>
+        <h1 class="font-serif text-2xl sm:text-4xl tracking-[0.06em] uppercase font-normal">
+          Welcome, <span id="user-display-name">Valued Guest</span>
+        </h1>
+        <p id="user-display-email" class="text-xs text-brand-muted mt-1"></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="border border-brand-black px-5 py-2.5 text-[10px] tracking-[0.22em] uppercase hover:bg-brand-black hover:text-white transition">
+          Shop Now
+        </a>
+        <button onclick="handleLogout()" class="bg-brand-beige text-brand-black px-5 py-2.5 text-[10px] tracking-[0.22em] uppercase hover:bg-gray-200 transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Account Grid: COD Orders & Saved Info -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-8">
+        <h2 class="text-[11px] tracking-[0.24em] uppercase font-semibold mb-4">My COD Orders</h2>
+        <div class="border border-gray-200 overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[520px]">
+            <thead class="bg-brand-beige text-[10px] tracking-[0.2em] uppercase text-brand-muted border-b border-gray-200">
+              <tr>
+                <th class="py-3 px-4">Order ID</th>
+                <th class="py-3 px-4">Outfit</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Total (COD)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr>
+                <td class="py-3.5 px-4 font-medium">#KC-8492</td>
+                <td class="py-3.5 px-4">Zoya Embroidered 3-Pc Lawn (Stitched - M)</td>
+                <td class="py-3.5 px-4"><span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 text-[10px] uppercase tracking-wider">Dispatched</span></td>
+                <td class="py-3.5 px-4 text-right font-medium">PKR 9,350</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-medium">#KC-8104</td>
+                <td class="py-3.5 px-4">Mehrunnisa Raw Silk Formal (S)</td>
+                <td class="py-3.5 px-4"><span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-[10px] uppercase tracking-wider">Delivered</span></td>
+                <td class="py-3.5 px-4 text-right font-medium">PKR 18,500</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="bg-brand-beige/70 p-6 border border-gray-200">
+          <h3 class="text-[11px] tracking-[0.22em] uppercase font-semibold mb-3">Delivery Details</h3>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            <strong class="text-brand-black block mb-1" id="addr-name">Ayesha Khan</strong>
+            Karachi, Pakistan<br />
+            Phone: <span id="addr-phone">+92 300 1234567</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CLEAN MINIMALIST FOOTER (SYNCED WITH INDEX.HTML) ==================== -->
+  <footer class="bg-brand-beige/60 pt-12 sm:pt-14 pb-0 px-4 sm:px-8 text-brand-black overflow-hidden border-t border-gray-200">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 text-xs">
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="contact.html" class="hover:text-brand-black transition">Contact Us</a></li>
+            <li><a href="account.html" class="hover:text-brand-black transition">Track Your Order</a></li>
+            <li><a href="contact.html" class="hover:text-brand-black transition">Shipping &amp; COD Policy</a></li>
+            <li><a href="contact.html" class="hover:text-brand-black transition">Returns &amp; Exchange</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Information</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="contact.html" class="hover:text-brand-black transition">About Khan Collection</a></li>
+            <li><a href="contact.html" class="hover:text-brand-black transition">Store Locator</a></li>
+            <li><a href="contact.html" class="hover:text-brand-black transition">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-brand-muted">
+            <li><a href="collection.html?cat=stitched" class="hover:text-brand-black transition">Stitched</a></li>
+            <li><a href="collection.html?cat=unstitched" class="hover:text-brand-black transition">Unstitched</a></li>
+            <li><a href="collection.html?cat=velvet" class="hover:text-brand-black transition">Velvet</a></li>
+            <li><a href="collection.html?cat=formals" class="hover:text-brand-black transition">Formals</a></li>
+          </ul>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <h4 class="tracking-[0.22em] uppercase font-semibold mb-4">Connect</h4>
+          <p class="text-brand-muted leading-relaxed mb-4">
+            WhatsApp: +92 300 0000000<br />
+            support@khancollection.pk
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+            </a>
+            <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-brand-black/25 flex items-center justify-center text-brand-black hover:bg-brand-black hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2a9.93 9.93 0 00-8.44 15.17L2 22l4.97-1.56A9.94 9.94 0 1012.03 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11px] text-brand-muted tracking-wider">
+        <p>&copy; 2026 KHAN COLLECTION. All Rights Reserved.</p>
+        <p class="uppercase tracking-[0.18em] sm:tracking-[0.2em] text-brand-black font-medium">Payment Method: Cash On Delivery (COD) Only</p>
+      </div>
+    </div>
+
+    <div id="footer-brand-trigger" class="w-full overflow-hidden pt-4 pb-2 select-none pointer-events-none">
+      <div id="footer-brand-text" class="footer-brand-reveal text-center">
+        <span class="block font-serif font-bold uppercase text-[8.4vw] sm:text-[8.8vw] xl:text-[128px] tracking-[0.1em] sm:tracking-[0.12em] leading-[0.92] bg-gradient-to-b from-[#141414] via-[#525252] to-[#BDBDBD] bg-clip-text text-transparent">
+          KHAN COLLECTION
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT PAGE JAVASCRIPT ==================== -->
+  <script>
+    // Sync Header Wishlist & Cart Counters
+    const savedCart = JSON.parse(localStorage.getItem('kc_cart') || '[]');
+    const savedWishlist = JSON.parse(localStorage.getItem('kc_wishlist') || '[]');
+    document.getElementById('header-cart-count').textContent = `(${savedCart.reduce((s, i) => s + i.qty, 0)})`;
+    document.getElementById('header-wishlist-count').textContent = `(${savedWishlist.length})`;
+
+    // Slide-Out Drawer Controls
+    function openSideDrawer() {
+      const drawer = document.getElementById('side-drawer');
+      drawer.classList.remove('pointer-events-none');
+      document.getElementById('side-backdrop').classList.replace('opacity-0', 'opacity-100');
+      document.getElementById('side-panel').classList.replace('-translate-x-full', 'translate-x-0');
+    }
+
+    function closeSideDrawer() {
+      const drawer = document.getElementById('side-drawer');
+      document.getElementById('side-backdrop').classList.replace('opacity-100', 'opacity-0');
+      document.getElementById('side-panel').classList.replace('translate-x-0', '-translate-x-full');
+      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+    }
+
+    // Switch Tabs (Login / Register / Forgot)
+    function switchAuthTab(mode) {
+      const formLogin = document.getElementById('form-login');
+      const formRegister = document.getElementById('form-register');
+      const formForgot = document.getElementById('form-forgot');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const authTabs = document.getElementById('auth-tabs');
+
+      formLogin.classList.add('hidden');
+      formRegister.classList.add('hidden');
+      formForgot.classList.add('hidden');
+
+      if (mode === 'forgot') {
+        authTabs.classList.add('hidden');
+        formForgot.classList.remove('hidden');
+        return;
+      }
+
+      authTabs.classList.remove('hidden');
+
+      if (mode === 'login') {
+        formLogin.classList.remove('hidden');
+        tabLogin.classList.add('border-brand-black', 'font-semibold', 'text-brand-black');
+        tabLogin.classList.remove('border-transparent', 'text-brand-muted');
+        tabRegister.classList.remove('border-brand-black', 'font-semibold', 'text-brand-black');
+        tabRegister.classList.add('border-transparent', 'text-brand-muted');
+      } else {
+        formRegister.classList.remove('hidden');
+        tabRegister.classList.add('border-brand-black', 'font-semibold', 'text-brand-black');
+        tabRegister.classList.remove('border-transparent', 'text-brand-muted');
+        tabLogin.classList.remove('border-brand-black', 'font-semibold', 'text-brand-black');
+        tabLogin.classList.add('border-transparent', 'text-brand-muted');
+      }
+    }
+
+    // Toggle Password Visibility
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+      btn.classList.toggle('text-brand-black');
+    }
+
+    // Handle Sign In
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const nameFromEmail = email.split('@')[0].replace(/[._]/g, ' ');
+      const formattedName = nameFromEmail.replace(/\b\w/g, l => l.toUpperCase());
+      const user = { name: formattedName, email, phone: '+92 300 1234567' };
+      localStorage.setItem('kc_user', JSON.stringify(user));
+      showDashboard(user);
+    }
+
+    // Handle Create Account
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = '+92 ' + document.getElementById('reg-phone').value.trim();
+      const user = { name, email, phone };
+      localStorage.setItem('kc_user', JSON.stringify(user));
+      showDashboard(user);
+    }
+
+    // Handle Forgot Password
+    function handleForgot(e) {
+      e.preventDefault();
+      document.getElementById('forgot-success').classList.remove('hidden');
+    }
+
+    // Show Member Dashboard
+    function showDashboard(user) {
+      document.getElementById('auth-container').classList.add('hidden');
+      document.getElementById('member-dashboard').classList.remove('hidden');
+      document.getElementById('user-display-name').textContent = user.name;
+      document.getElementById('user-display-email').textContent = user.email;
+      document.getElementById('addr-name').textContent = user.name;
+      document.getElementById('addr-phone').textContent = user.phone || '+92 300 1234567';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('kc_user');
+      document.getElementById('member-dashboard').classList.add('hidden');
+      document.getElementById('auth-container').classList.remove('hidden');
+      switchAuthTab('login');
+    }
+
+    const existingUser = JSON.parse(localStorage.getItem('kc_user') || 'null');
+    if (existingUser) showDashboard(existingUser);
+
+    // Footer Scroll Reveal
+    const footerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.getElementById('footer-brand-text').classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    footerObserver.observe(document.getElementById('footer-brand-trigger'));
+  </script>
+</body>
+</html>

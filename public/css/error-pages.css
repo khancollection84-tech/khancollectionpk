@@ -1,0 +1,18 @@
+/* Khan Collection error pages — static, no build step or database needed so they render even when the app is unhealthy. */
+:root { --black:#141414; --muted:#6E6A64; --beige:#F6F3EE; --sand:#EAE4DA; --gold:#9E7E53; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--beige); color: var(--black); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+header { padding: 28px 20px; text-align: center; border-bottom: 1px solid var(--sand); background: #fff; }
+header a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; letter-spacing: .22em; color: var(--black); text-decoration: none; }
+main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 20px; text-align: center; }
+.box { max-width: 520px; }
+.code { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(88px, 22vw, 150px); line-height: 1; color: var(--gold); font-weight: 500; }
+.eyebrow { margin-top: 18px; font-size: 10px; letter-spacing: .4em; text-transform: uppercase; color: var(--muted); }
+h1 { margin-top: 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 6vw, 42px); font-weight: 500; letter-spacing: .04em; }
+p { margin-top: 14px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { display: inline-block; padding: 14px 28px; border: 1px solid var(--black); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--black); transition: all .3s; background: transparent; cursor: pointer; font-family: inherit; }
+.btn:hover { background: var(--black); color: #fff; }
+.btn.solid { background: var(--black); color: #fff; }
+.btn.solid:hover { background: var(--gold); border-color: var(--gold); }
+footer { padding: 20px; text-align: center; font-size: 11px; color: var(--muted); }
